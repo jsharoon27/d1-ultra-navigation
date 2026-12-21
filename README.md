@@ -52,7 +52,7 @@ Regenerate the PDFs with `python3 scripts/make_pdfs.py` (needs `reportlab`).
 | [docs](docs) | Guides, project catalogue, official references |
 | [docs/third_party](docs/third_party) | A guide for each linked third-party project |
 | [ORB_SLAM3](ORB_SLAM3) | ORB-SLAM3 v1.0 with Pangolin, OpenCV and Eigen sources, and their guides |
-| [third_party](third_party) | Twelve outside projects as pinned git submodules |
+| [third_party](third_party) | Thirteen outside projects, and 14 libraries they depend on (`third_party/libs`), as pinned git submodules |
 | [THIRD_PARTY.md](THIRD_PARTY.md) | Sources, exact versions and licences of all outside code |
 
 ## Get the code
