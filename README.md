@@ -15,6 +15,16 @@ testing, with the robot held or on a stand.
 | A 2D LiDAR and a companion board | [SETUP.md](SETUP.md) |
 | Neither yet, and want to know what is possible | [docs/PROJECTS.md](docs/PROJECTS.md) |
 
+## Outside projects, their libraries and papers
+
+| What | Where |
+| --- | --- |
+| Every outside project, and whether it fits this robot | [docs/PROJECTS.md](docs/PROJECTS.md) |
+| A guide per project | [docs/third_party](docs/third_party) |
+| The libraries those projects depend on | [docs/third_party/libraries.md](docs/third_party/libraries.md) |
+| Papers behind them | [docs/PUBLICATIONS.md](docs/PUBLICATIONS.md) |
+| Sources, versions and licences | [THIRD_PARTY.md](THIRD_PARTY.md) |
+
 ## Manuals
 
 | Manual | Read online | PDF |

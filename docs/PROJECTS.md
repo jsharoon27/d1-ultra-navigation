@@ -29,11 +29,14 @@ None of it has been run under ROS 2 or on the robot. Run the tests with
 ## Third-party projects, and whether they fit this robot
 
 Sources are linked under `third_party/` (see [THIRD_PARTY.md](../THIRD_PARTY.md)); each has
-a guide in [docs/third_party](third_party).
+a guide in [docs/third_party](third_party). The libraries they depend on are in
+[third_party/libraries.md](third_party/libraries.md), and their papers in
+[PUBLICATIONS.md](PUBLICATIONS.md).
 
 | Project | What it does | Fits the stock D1 Ultra on an RK3588? |
 | --- | --- | --- |
 | AGIBOT SDK | Official robot control library | Required; `d1_bridge` wraps it |
+| AgiBot_D1_Controller_ROS2 | Community C++ ROS 2 driver for the D1 | Yes; an alternative to `d1_bridge`, tested by its author on a D1 Edu. No speed caps |
 | ORB-SLAM3 | Camera SLAM | Runs on CPU; monocular only, so no scale and fragile on a walking robot |
 | stella_vslam | Camera SLAM with map save / localise mode | Same sensor limits as ORB-SLAM3; friendlier licence and ROS 2 wrapper |
 | OpenVINS | Camera + IMU odometry | **No** with stock sensors: needs a fast, time-synchronised IMU. Yes with an added camera-IMU unit |

@@ -26,5 +26,9 @@ git submodule update --init --depth 1 third_party/sllidar_ros2   # or just one
 | [vins-mono.md](vins-mono.md) | VINS-Mono | Reference only |
 | [vint.md](vint.md) | ViNT / NoMaD | Reference only (needs a GPU) |
 | [mast3r-slam.md](mast3r-slam.md) | MASt3R-SLAM | Offline, on a GPU PC |
+| [agibot-controller-ros2.md](agibot-controller-ros2.md) | AgiBot_D1_Controller_ROS2 | An alternative to `d1_bridge` |
+| [libraries.md](libraries.md) | The libraries these projects depend on (`third_party/libs/`) | Building any of the above from source |
+
+Papers for all of them are in [../PUBLICATIONS.md](../PUBLICATIONS.md).
 
 Licences are stated as I understand them; each project's own LICENSE file is the authority.
