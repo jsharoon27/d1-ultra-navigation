@@ -1,0 +1,13 @@
+d1_tag_localizer:
+  ros__parameters:
+    tag_map_file: ""              # REQUIRED: path to your tag map (see tags_example.yaml)
+    # Lens position relative to the centre of the robot's body, metres. MEASURE THESE.
+    camera_x: 0.30                # forward
+    camera_y: 0.0                 # left
+    camera_z: 0.05                # up
+    camera_pitch_down_deg: 0.0    # positive if the camera looks down towards the floor
+    max_range: 3.0                # ignore tags further away than this
+    max_view_angle_deg: 60.0      # ignore tags seen too edge-on
+    smoothing: 0.3                # 0-1; 1.0 jumps straight to each new position fix
+    tf_rate: 20.0
+    transform_tolerance: 0.2

@@ -1,0 +1,11 @@
+d1_camera:
+  ros__parameters:
+    # Robot's camera stream. Ethernet address shown; over the robot's Wi-Fi use 192.168.234.1.
+    url: "rtsp://192.168.168.168:8554/test"
+    backend: "gstreamer"          # "ffmpeg" if OpenCV was built without GStreamer
+    width: 640                    # 640x360 keeps SLAM and detection affordable on an RK3588
+    height: 360
+    max_fps: 15.0
+    frame_id: "camera_optical_frame"
+    calibration_file: ""          # set to your calibration YAML; empty publishes a rough guess
+    guess_hfov_deg: 90.0

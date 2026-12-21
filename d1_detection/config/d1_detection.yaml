@@ -1,0 +1,9 @@
+d1_detector:
+  ros__parameters:
+    model_path: ""                # REQUIRED: a YOLOv8 model converted to .rknn for RK3588
+    input_size: 640               # must match the size the model was converted with
+    confidence: 0.35
+    iou: 0.45
+    npu_cores: "0_1_2"            # use all three NPU cores
+    watch_classes: ["person"]     # these raise the object_ahead flag
+    ahead_min_height: 0.45        # a watched box this tall (fraction of the image) counts as close

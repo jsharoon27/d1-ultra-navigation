@@ -1,23 +1,69 @@
-# AGIBOT D1 Ultra: mapping and navigation
+# AGIBOT D1 Ultra: perception, localisation and navigation
 
-ROS 2 Humble packages for 2D LiDAR mapping, autonomous navigation and obstacle avoidance on
-the AGIBOT D1 Ultra robot dog, plus a copy of ORB-SLAM3 and its libraries for camera SLAM
-experiments.
+ROS 2 Humble software for the AGIBOT D1 Ultra robot dog, with guides for every library it
+builds on.
 
-**Status: unit-tested offline only. Nothing here has yet been run under ROS 2 or on a
-robot.** Start with [SETUP.md](SETUP.md).
+**Status: 40 unit tests pass offline. Nothing here has yet been run under ROS 2, on an
+RK3588, or on a robot, and the C++ package has not been compiled.** Treat first runs as
+testing, with the robot held or on a stand.
+
+## Start here
+
+| You have | Read |
+| --- | --- |
+| The robot as shipped (built-in camera and IMU) | [docs/CAMERA_ROUTE.md](docs/CAMERA_ROUTE.md) |
+| A 2D LiDAR and a companion board | [SETUP.md](SETUP.md) |
+| Neither yet, and want to know what is possible | [docs/PROJECTS.md](docs/PROJECTS.md) |
+
+## What is here
 
 | Folder | What it is |
 | --- | --- |
-| [SETUP.md](SETUP.md) | Parts list, installation and step-by-step use |
-| [d1_bridge](d1_bridge) | ROS 2 bridge to the robot through AGIBOT's SDK |
-| [d1_navigation](d1_navigation) | LiDAR driver, slam_toolbox mapping, Nav2 navigation, safety stop |
-| [ORB_SLAM3](ORB_SLAM3) | ORB-SLAM3 v1.0 with Pangolin, OpenCV and Eigen sources added |
-| [ORB_SLAM3/Thirdparty/guides](ORB_SLAM3/Thirdparty/guides) | A guide for each third-party library |
-| [THIRD_PARTY.md](THIRD_PARTY.md) | Where the third-party code came from, and its licences |
+| [d1_bridge](d1_bridge) | ROS 2 interface to the robot through AGIBOT's SDK |
+| [d1_camera](d1_camera) | Built-in camera to ROS 2 images, with calibration |
+| [d1_tag_localization](d1_tag_localization) | Position in metres from AprilTags on walls |
+| [d1_detection](d1_detection) | Object detection on the RK3588 NPU |
+| [d1_orbslam3](d1_orbslam3) | ROS 2 node around ORB-SLAM3 (experimental) |
+| [d1_navigation](d1_navigation) | 2D LiDAR mapping, Nav2 navigation, safety stop |
+| [d1_bringup](d1_bringup) | One-command start for the camera route |
+| [scripts](scripts) | Resource check for the robot's computer, CPU-limited launcher, test runner |
+| [docs](docs) | Guides, project catalogue, official references |
+| [docs/third_party](docs/third_party) | A guide for each linked third-party project |
+| [ORB_SLAM3](ORB_SLAM3) | ORB-SLAM3 v1.0 with Pangolin, OpenCV and Eigen sources, and their guides |
+| [third_party](third_party) | Twelve outside projects as pinned git submodules |
+| [THIRD_PARTY.md](THIRD_PARTY.md) | Sources, exact versions and licences of all outside code |
 
-Tests for the robot packages:
+## Get the code
 
 ```bash
-python3 -m pytest d1_bridge/test d1_navigation/test
+git clone https://github.com/jsharoon27/d1-ultra-navigation.git
+cd d1-ultra-navigation
+# optional: fetch the linked third-party sources (rknn-toolkit2 alone is over 1 GB)
+git submodule update --init --depth 1 third_party/agibot_sdk third_party/sllidar_ros2
 ```
+
+## Test
+
+```bash
+scripts/run_tests.sh      # needs python3 with pytest, numpy and pyyaml; no ROS, no robot
+```
+
+## What the stock robot can and cannot do
+
+With only its built-in camera and IMU the robot can be driven from ROS 2, can know its
+position in a space prepared with printed tags, and can recognise objects. It **cannot**
+avoid arbitrary obstacles or navigate autonomously, because one camera does not measure
+distance. That needs a range sensor; the 2D LiDAR build in SETUP.md is the cheapest.
+
+## Safety
+
+- Under SDK control the handheld remote does not work, the robot has no low-battery
+  protection, and it lies down if commands stop for 3 seconds.
+- `ros2 topic pub --once /e_stop std_msgs/msg/Bool "{data: true}"` drops the robot at once.
+- Do not load the robot's own computer without reading "Decide where the software runs" in
+  docs/CAMERA_ROUTE.md.
+
+## Licences
+
+The `d1_*` packages are BSD-3-Clause, except `d1_orbslam3`, which links ORB-SLAM3 and is
+GPLv3. Outside code keeps its own licences; see THIRD_PARTY.md.

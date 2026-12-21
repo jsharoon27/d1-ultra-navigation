@@ -1,11 +1,12 @@
 # AGIBOT D1 Ultra: 2D LiDAR mapping and navigation, budget build
 
-This folder holds two ROS 2 Humble packages and this guide.
+This guide covers the 2D LiDAR build. For the robot as shipped, with no LiDAR, see
+[docs/CAMERA_ROUTE.md](docs/CAMERA_ROUTE.md).
 
 - `d1_bridge`: connects ROS 2 to the robot through AGIBOT's SDK.
 - `d1_navigation`: LiDAR driver, mapping (slam_toolbox), navigation (Nav2) and a safety stop.
 
-**Status: 16 unit tests pass and the settings were checked against the upstream Humble
+**Status: the unit tests pass and the settings were checked against the upstream Humble
 defaults, but none of this has been run under ROS 2 or on a robot. Treat the first runs as
 testing, with the robot held or on a stand.**
 
@@ -56,11 +57,14 @@ safe way to start.
 4. Fetch and build:
 
    ```bash
-   git clone https://github.com/AgibotTech/agibot_D1_Edu-Ultra ~/agibot_D1_Edu-Ultra
    mkdir -p ~/d1_ws/src && cd ~/d1_ws/src
-   git clone https://github.com/Slamtec/sllidar_ros2
-   # copy the d1_bridge and d1_navigation folders into ~/d1_ws/src, then:
-   cd ~/d1_ws && source /opt/ros/humble/setup.bash && colcon build --symlink-install
+   git clone https://github.com/jsharoon27/d1-ultra-navigation.git
+   cd d1-ultra-navigation
+   git submodule update --init --depth 1 third_party/agibot_sdk third_party/sllidar_ros2
+   ln -s "$(pwd)/third_party/sllidar_ros2" ~/d1_ws/src/sllidar_ros2
+   ln -s "$(pwd)/third_party/agibot_sdk" ~/agibot_D1_Edu-Ultra
+   cd ~/d1_ws && source /opt/ros/humble/setup.bash
+   colcon build --symlink-install --packages-skip d1_orbslam3
    echo "source ~/d1_ws/install/setup.bash" >> ~/.bashrc
    ```
 

@@ -1,0 +1,50 @@
+[submodule "third_party/agibot_sdk"]
+	path = third_party/agibot_sdk
+	url = https://github.com/AgibotTech/agibot_D1_Edu-Ultra.git
+	shallow = true
+[submodule "third_party/rknn-toolkit2"]
+	path = third_party/rknn-toolkit2
+	url = https://github.com/airockchip/rknn-toolkit2.git
+	shallow = true
+[submodule "third_party/rknn_model_zoo"]
+	path = third_party/rknn_model_zoo
+	url = https://github.com/airockchip/rknn_model_zoo.git
+	shallow = true
+[submodule "third_party/apriltag"]
+	path = third_party/apriltag
+	url = https://github.com/AprilRobotics/apriltag.git
+	shallow = true
+[submodule "third_party/navigation2"]
+	path = third_party/navigation2
+	url = https://github.com/ros-navigation/navigation2.git
+	shallow = true
+	branch = humble
+[submodule "third_party/slam_toolbox"]
+	path = third_party/slam_toolbox
+	url = https://github.com/SteveMacenski/slam_toolbox.git
+	shallow = true
+	branch = humble
+[submodule "third_party/sllidar_ros2"]
+	path = third_party/sllidar_ros2
+	url = https://github.com/Slamtec/sllidar_ros2.git
+	shallow = true
+[submodule "third_party/stella_vslam"]
+	path = third_party/stella_vslam
+	url = https://github.com/stella-cv/stella_vslam.git
+	shallow = true
+[submodule "third_party/open_vins"]
+	path = third_party/open_vins
+	url = https://github.com/rpng/open_vins.git
+	shallow = true
+[submodule "third_party/VINS-Mono"]
+	path = third_party/VINS-Mono
+	url = https://github.com/HKUST-Aerial-Robotics/VINS-Mono.git
+	shallow = true
+[submodule "third_party/visualnav-transformer"]
+	path = third_party/visualnav-transformer
+	url = https://github.com/robodhruv/visualnav-transformer.git
+	shallow = true
+[submodule "third_party/MASt3R-SLAM"]
+	path = third_party/MASt3R-SLAM
+	url = https://github.com/rmurai0610/MASt3R-SLAM.git
+	shallow = true
