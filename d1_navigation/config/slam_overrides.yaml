@@ -1,0 +1,14 @@
+# Applied on top of slam_toolbox's own mapper_params_online_async.yaml.
+slam_toolbox:
+  ros__parameters:
+    base_frame: base_link
+    odom_frame: odom
+    map_frame: map
+    scan_topic: /scan
+    mode: mapping
+    # Ignore returns closer than this (the robot's own body or mounts). Raise it if the map
+    # shows dots that follow the robot around.
+    min_laser_range: 0.25
+    # A walking robot shakes; add a scan after shorter moves than the wheeled-robot default.
+    minimum_travel_distance: 0.3
+    minimum_travel_heading: 0.3

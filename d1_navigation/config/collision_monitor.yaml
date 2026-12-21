@@ -1,0 +1,44 @@
+# Safety layer between everything that publishes cmd_vel (Nav2, keyboard) and the robot.
+# It reads the LiDAR directly and overrides the command when something is too close,
+# whatever the planner thinks. Coordinates are metres in the robot's body frame, x forward.
+collision_monitor:
+  ros__parameters:
+    use_sim_time: false
+    base_frame_id: "base_link"
+    odom_frame_id: "odom"
+    cmd_vel_in_topic: "cmd_vel"
+    cmd_vel_out_topic: "cmd_vel_safe"     # the bridge listens here when safety is on
+    transform_tolerance: 0.5
+    source_timeout: 2.0                   # no LiDAR data for this long = stop
+    base_shift_correction: true
+    stop_pub_timeout: 2.0
+
+    polygons: ["PolygonStop", "PolygonSlow"]
+
+    # Anything inside this box, directly ahead, stops the robot. The body's front edge is at
+    # about x = 0.32, so this reaches roughly 0.3 m in front of the nose.
+    PolygonStop:
+      type: "polygon"
+      points: [0.62, 0.24, 0.62, -0.24, 0.0, -0.24, 0.0, 0.24]
+      action_type: "stop"
+      max_points: 3                       # ignore up to 3 stray points
+      visualize: true
+      polygon_pub_topic: "polygon_stop"
+      enabled: true
+
+    # Anything inside this larger box slows the robot to 40% speed.
+    PolygonSlow:
+      type: "polygon"
+      points: [1.0, 0.40, 1.0, -0.40, -0.45, -0.40, -0.45, 0.40]
+      action_type: "slowdown"
+      max_points: 3
+      slowdown_ratio: 0.4
+      visualize: true
+      polygon_pub_topic: "polygon_slowdown"
+      enabled: true
+
+    observation_sources: ["scan"]
+    scan:
+      type: "scan"
+      topic: "/scan"
+      enabled: true

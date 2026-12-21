@@ -1,0 +1,37 @@
+d1_bridge:
+  ros__parameters:
+    use_mock: false                 # true = run with a fake robot, no hardware needed
+
+    # Path to the "lib" folder of https://github.com/AgibotTech/agibot_D1_Edu-Ultra
+    sdk_lib_path: "~/agibot_D1_Edu-Ultra/lib"
+
+    # Network. Ethernet values shown; for Wi-Fi use robot 192.168.234.1 and your 192.168.234.x.
+    # local_ip must equal target_ip in /opt/export/config/sdk_config.yaml on the robot.
+    local_ip: "192.168.168.100"
+    local_port: 43988
+    robot_ip: "192.168.168.168"
+
+    # Speed caps (the robot itself allows 3.0 / 1.0 / 3.0). Raise only after testing.
+    max_vx: 0.6                     # m/s forward/back
+    max_vy: 0.3                     # m/s sideways
+    max_yaw: 1.0                    # rad/s
+
+    cmd_rate: 50.0                  # Hz, commands to the robot
+    state_rate: 50.0                # Hz, IMU / odom / joints (high-level max is 50)
+    cmd_timeout: 0.5                # s without cmd_vel before the robot is stopped
+    settle_time: 3.0                # s to wait after stand_up before accepting cmd_vel
+
+    low_battery_pct: 20             # warn
+    critical_battery_pct: 10        # stop and lie down
+
+    odom_frame: "odom"
+    base_frame: "base_link"
+    imu_frame: "imu_link"
+    # Set false once FAST-LIO2 (or another SLAM) publishes odom -> base_link,
+    # otherwise two nodes fight over the same transform.
+    publish_odom_tf: true
+
+    # Joint names are <FR|FL|RR|RL> + suffix. Change to match your URDF.
+    joint_suffixes: ["_abad_joint", "_hip_joint", "_knee_joint"]
+
+    lie_down_on_shutdown: true
