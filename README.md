@@ -15,6 +15,18 @@ testing, with the robot held or on a stand.
 | A 2D LiDAR and a companion board | [SETUP.md](SETUP.md) |
 | Neither yet, and want to know what is possible | [docs/PROJECTS.md](docs/PROJECTS.md) |
 
+## Manuals
+
+| Manual | Read online | PDF |
+| --- | --- | --- |
+| Camera calibration | [docs/CAMERA_CALIBRATION.md](docs/CAMERA_CALIBRATION.md) | [PDF](docs/pdf/CAMERA_CALIBRATION.pdf) |
+| RK3588 working manual | [docs/RK3588_MANUAL.md](docs/RK3588_MANUAL.md) | [PDF](docs/pdf/RK3588_MANUAL.pdf) |
+| Leg motor control and EtherCAT | [docs/ETHERCAT_LEG_MOTOR_MANUAL.md](docs/ETHERCAT_LEG_MOTOR_MANUAL.md) | [PDF](docs/pdf/ETHERCAT_LEG_MOTOR_MANUAL.pdf) |
+
+These are written for this project. They are not the vendors' datasheets or the EtherCAT
+specification, which are their owners' copyright; each manual ends with where to get those.
+Regenerate the PDFs with `python3 scripts/make_pdfs.py` (needs `reportlab`).
+
 ## What is here
 
 | Folder | What it is |

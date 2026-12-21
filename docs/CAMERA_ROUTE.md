@@ -77,7 +77,9 @@ stamped when decoded, so they trail reality by the stream delay (typically 0.1-0
 
 ## 4. Calibrate the camera (required for tags and SLAM)
 
-Without this the node publishes a guessed calibration and positions will be wrong.
+Without this the node publishes a guessed calibration and positions will be wrong. This is
+the short version; [CAMERA_CALIBRATION.md](CAMERA_CALIBRATION.md) has the full method, a
+no-screen alternative, and how to check the result.
 
 1. Print a checkerboard (for example 9x7 squares, 25 mm each) and glue it to something flat.
 2. Run the calibrator and move the board around the whole view, near and far, tilted:

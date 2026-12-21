@@ -43,8 +43,23 @@ Key facts taken from the SDK documents, with the file each comes from:
 
 | Document | Where |
 | --- | --- |
+| RK3588 datasheet and Technical Reference Manual | Rockchip and board makers; see section 15 of [RK3588_MANUAL.md](RK3588_MANUAL.md) |
 | RKNN Toolkit2 user guides and API reference (PDFs) | <https://github.com/airockchip/rknn-toolkit2> (`doc/`) |
 | RKNN Model Zoo, YOLOv8 example | <https://github.com/airockchip/rknn_model_zoo> (`examples/yolov8`) |
+
+## Leg motors and EtherCAT
+
+AGIBOT does not publish the D1's internal motor bus. See
+[ETHERCAT_LEG_MOTOR_MANUAL.md](ETHERCAT_LEG_MOTOR_MANUAL.md).
+
+| Document | Where |
+| --- | --- |
+| AGIBOT D1 low-level (joint) API | `third_party/agibot_sdk/docs/api_zsl-1.md` |
+| EtherCAT technology brochure (ETG) | <https://www.ethercat.org/download/documents/ETG_Brochure_EN.pdf> |
+| EtherCAT Device Protocol poster (ETG) | <https://www.ethercat.org/download/documents/EtherCAT_Device_Protocol_Poster.pdf> |
+| ETG.1000 specification, ETG.6010 CiA 402 directive | <https://www.ethercat.org> (download area) |
+| CiA 402 drive profile | <https://www.can-cia.org> |
+| SOEM open EtherCAT master | <https://github.com/OpenEtherCATsociety/SOEM> |
 
 ## Sensors
 
