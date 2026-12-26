@@ -187,8 +187,9 @@ mppvideodec ! videoconvert ! video/x-raw,format=BGR ! appsink sync=false drop=tr
 ```
 
 `d1_camera` uses the software decoder `avdec_h264` so that it works everywhere. To use
-hardware decoding, replace `avdec_h264` with `mppvideodec` in
-`d1_camera/d1_camera/core.py`. This is untested.
+hardware decoding, set `gstreamer_decoder: "mppvideodec"` in
+`d1_camera/config/d1_camera.yaml`. This is untested; [CAMERA_NODE.md](CAMERA_NODE.md),
+section 13, shows how to try it safely first.
 
 ## 10. Memory and storage
 

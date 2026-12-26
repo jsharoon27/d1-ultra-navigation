@@ -262,6 +262,7 @@ ros2 topic hz /image_raw                          # about 15
 
 - The stream is `rtsp://192.168.168.168:8554/test`. For Wi-Fi change `url` in
   `d1_camera/config/d1_camera.yaml` to use `192.168.234.1`.
+- The full guide to this node is [CAMERA_NODE.md](CAMERA_NODE.md).
 - If it will not open, test the stream alone:
   `gst-launch-1.0 rtspsrc location=rtsp://192.168.168.168:8554/test ! fakesink`
   then try `backend: "ffmpeg"` in the config.

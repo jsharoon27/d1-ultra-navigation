@@ -86,3 +86,47 @@ def test_orbslam_yaml(tmp_path, capsys):
 
 def test_pipeline_mentions_url():
     assert "rtsp://x/y" in core.gstreamer_pipeline("rtsp://x/y")
+
+
+def test_pipeline_options():
+    default = core.gstreamer_pipeline("rtsp://x/test")
+    assert "avdec_h264" in default and "protocols" not in default and "latency=0" in default
+    custom = core.gstreamer_pipeline("rtsp://x/test", 150, "mppvideodec", "tcp")
+    assert "mppvideodec" in custom and "avdec_h264" not in custom
+    assert "protocols=tcp" in custom and "latency=150" in custom
+    with pytest.raises(ValueError):
+        core.gstreamer_pipeline("rtsp://x/test", transport="quic")
+
+
+def test_ffmpeg_options():
+    assert core.ffmpeg_options("auto") is None
+    assert core.ffmpeg_options("tcp") == "rtsp_transport;tcp"
+    with pytest.raises(ValueError):
+        core.ffmpeg_options("fast")
+
+
+def test_aspect_mismatch(tmp_path):
+    path = tmp_path / "cal.yaml"
+    path.write_text(CALIB)
+    cal = core.load_calibration(str(path))          # 1280x720, 16:9
+    assert not core.aspect_mismatch(cal, 640, 360)
+    assert not core.aspect_mismatch(cal, 848, 480)  # 16:9 to within rounding
+    assert core.aspect_mismatch(cal, 640, 480)      # 4:3 would stretch the picture
+
+
+def test_stream_stats():
+    clock = Clock()
+    stats = core.StreamStats(now=clock)
+    assert stats.age() is None and stats.source_size is None
+    for i in range(30):
+        clock.t = i / 30.0
+        stats.on_read(1280, 720)
+        if i % 2 == 0:
+            stats.on_publish()
+    clock.t = 1.0
+    stream_fps, published_fps = stats.report()
+    assert stream_fps == pytest.approx(30.0) and published_fps == pytest.approx(15.0)
+    assert stats.source_size == (1280, 720)
+    clock.t = 7.0
+    assert stats.age() == pytest.approx(7.0 - 29 / 30.0)
+    assert stats.report() == (0.0, 0.0)             # counters were reset

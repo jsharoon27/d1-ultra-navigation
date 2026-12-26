@@ -75,6 +75,9 @@ not open, set `backend: "ffmpeg"`.
 Images are published at 640x360 and 15 frames per second to keep the load down. They are
 stamped when decoded, so they trail reality by the stream delay (typically 0.1-0.3 s).
 
+The full guide to this node, with a stream check that needs no ROS, every setting, viewing
+from a laptop and troubleshooting, is [CAMERA_NODE.md](CAMERA_NODE.md).
+
 ## 4. Calibrate the camera (required for tags and SLAM)
 
 Without this the node publishes a guessed calibration and positions will be wrong. This is

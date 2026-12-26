@@ -275,7 +275,8 @@ lower the load:
 ```
 
 I expect the stream to answer on the loopback address but have not confirmed it. If it does
-not, use `192.168.234.1`.
+not, use `192.168.234.1`. `python3 scripts/check_camera.py --url rtsp://127.0.0.1:8554/test`
+answers the question in ten seconds; see [CAMERA_NODE.md](CAMERA_NODE.md), section 4.
 
 **Keep ROS 2 traffic on this computer.** The controller's start script sets up multicast on
 the loopback interface, which suggests it uses it for its own messaging. To stay out of its

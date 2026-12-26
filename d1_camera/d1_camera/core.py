@@ -6,11 +6,63 @@ import time
 import yaml
 
 
-def gstreamer_pipeline(url, latency_ms=0):
-    """Low-delay pipeline for the robot's H.264 RTSP stream (from AGIBOT's video guide)."""
-    return ("rtspsrc location=%s latency=%d ! rtph264depay ! h264parse ! avdec_h264 ! "
+def gstreamer_pipeline(url, latency_ms=0, decoder="avdec_h264", transport="auto"):
+    """Low-delay pipeline for the robot's H.264 RTSP stream (from AGIBOT's video guide).
+
+    decoder: "avdec_h264" decodes on the CPU; "mppvideodec" uses the RK3588's hardware decoder
+    when Rockchip's GStreamer plugin is installed. transport: "auto" (UDP, falling back to TCP),
+    "tcp" or "udp"."""
+    if transport not in ("auto", "tcp", "udp"):
+        raise ValueError("transport must be auto, tcp or udp, got %r" % (transport,))
+    protocols = "" if transport == "auto" else " protocols=%s" % transport
+    return ("rtspsrc location=%s latency=%d%s ! rtph264depay ! h264parse ! %s ! "
             "videoconvert ! video/x-raw,format=BGR ! appsink sync=false drop=true max-buffers=1"
-            % (url, latency_ms))
+            % (url, latency_ms, protocols, decoder))
+
+
+def ffmpeg_options(transport="auto"):
+    """Value for OPENCV_FFMPEG_CAPTURE_OPTIONS, or None to leave OpenCV's default."""
+    if transport not in ("auto", "tcp", "udp"):
+        raise ValueError("transport must be auto, tcp or udp, got %r" % (transport,))
+    return None if transport == "auto" else "rtsp_transport;%s" % transport
+
+
+def aspect_mismatch(cal, width, height, tolerance=0.02):
+    """True when width x height is a different shape from the calibrated picture, so that
+    resizing stretched it and the scaled calibration no longer describes a real lens."""
+    calibrated = cal["width"] / float(cal["height"])
+    return abs(width / float(height) - calibrated) > tolerance * calibrated
+
+
+class StreamStats:
+    """Counts frames read and published, for a periodic health line and a stall warning."""
+
+    def __init__(self, now=time.monotonic):
+        self._now = now
+        self._since = now()
+        self._read = self._published = 0
+        self._last_frame = None
+        self.source_size = None
+
+    def on_read(self, width, height):
+        self._read += 1
+        self._last_frame = self._now()
+        self.source_size = (width, height)
+
+    def on_publish(self):
+        self._published += 1
+
+    def age(self):
+        """Seconds since the last frame arrived, or None before the first one."""
+        return None if self._last_frame is None else self._now() - self._last_frame
+
+    def report(self):
+        """(stream fps, published fps) since the last call. Resets the counters."""
+        now = self._now()
+        elapsed = max(now - self._since, 1e-9)
+        rates = (self._read / elapsed, self._published / elapsed)
+        self._since, self._read, self._published = now, 0, 0
+        return rates
 
 
 class RateLimiter:
