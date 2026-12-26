@@ -1,0 +1,4 @@
+# Changed in d1-ultra-navigation: upstream stores *.png in Git LFS. The images are stored
+# here as ordinary files (fetched from upstream LFS, checksums verified), so the LFS filter
+# line "*.png filter=lfs diff=lfs merge=lfs -text" was removed.
+*.png -text
