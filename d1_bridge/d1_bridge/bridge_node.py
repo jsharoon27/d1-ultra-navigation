@@ -1,7 +1,8 @@
 """ROS 2 bridge for the AGIBOT D1 Ultra / D1 Edu (SDK model ZSL-1), high-level mode.
 
 Subscribes   cmd_vel (geometry_msgs/Twist), e_stop (std_msgs/Bool)
-Publishes    imu/data, odom, joint_states, battery_state, ctrl_mode, tf odom->base_link
+Publishes    imu/data, odom, joint_states, battery_state, ctrl_mode, bridge_state,
+             tf odom->base_link
 Services     stand_up, lie_down (std_srvs/Trigger)
 """
 import importlib
@@ -15,7 +16,7 @@ from geometry_msgs.msg import TransformStamped, Twist
 from nav_msgs.msg import Odometry
 from rclpy.node import Node
 from sensor_msgs.msg import BatteryState, Imu, JointState
-from std_msgs.msg import Bool, UInt32
+from std_msgs.msg import Bool, String, UInt32
 from std_srvs.srv import Trigger
 from tf2_ros import TransformBroadcaster
 
@@ -50,6 +51,7 @@ class D1Bridge(Node):
         p("state_rate", 50.0)
         p("cmd_timeout", 0.5)
         p("settle_time", 3.0)
+        p("idle_keepalive", False)
         p("max_vx", 0.6)
         p("max_vy", 0.3)
         p("max_yaw", 1.0)
@@ -69,7 +71,8 @@ class D1Bridge(Node):
             self.sdk,
             Limits(max_vx=g("max_vx"), max_vy=g("max_vy"), max_yaw=g("max_yaw")),
             cmd_timeout=g("cmd_timeout"), settle_time=g("settle_time"),
-            critical_battery_pct=g("critical_battery_pct"))
+            critical_battery_pct=g("critical_battery_pct"),
+            idle_keepalive=g("idle_keepalive"))
 
         self.odom_frame, self.base_frame, self.imu_frame = (
             g("odom_frame"), g("base_frame"), g("imu_frame"))
@@ -83,6 +86,7 @@ class D1Bridge(Node):
         self.joint_pub = self.create_publisher(JointState, "joint_states", 10)
         self.batt_pub = self.create_publisher(BatteryState, "battery_state", 10)
         self.mode_pub = self.create_publisher(UInt32, "ctrl_mode", 10)
+        self.state_pub = self.create_publisher(String, "bridge_state", 10)
         self.tf = TransformBroadcaster(self) if g("publish_odom_tf") else None
 
         self.create_subscription(Twist, "cmd_vel", self.on_cmd, 10)
@@ -183,6 +187,7 @@ class D1Bridge(Node):
         self.joint_pub.publish(js)
 
     def on_slow_timer(self):
+        self.state_pub.publish(String(data=self.logic.status()))
         try:
             pct, mode = int(self.sdk.getBatteryPower()), int(self.sdk.getCurrentCtrlmode())
             connected = bool(self.sdk.checkConnect())

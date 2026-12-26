@@ -221,6 +221,9 @@ damping while ROS 2 runs, see "Network note" in
 
 ## 8. First run with the robot
 
+The bridge has its own guide with every topic, setting and safety rule:
+[ROS2_BRIDGE.md](ROS2_BRIDGE.md).
+
 Robot on a stand or held by its handle. The handheld remote does not work while the bridge
 runs; the `e_stop` topic is your stop.
 

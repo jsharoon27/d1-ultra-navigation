@@ -72,13 +72,17 @@ STOPPING = "stopping"    # sending zeros before lieDown()
 
 class BridgeLogic:
     def __init__(self, sdk, limits=None, cmd_timeout=0.5, settle_time=3.0,
-                 stop_hold=0.5, critical_battery_pct=10, now=time.monotonic):
+                 stop_hold=0.5, critical_battery_pct=10, idle_keepalive=False,
+                 now=time.monotonic):
         self.sdk = sdk
         self.limits = limits or Limits()
         self.cmd_timeout = cmd_timeout
         self.settle_time = settle_time
         self.stop_hold = stop_hold
         self.critical_battery_pct = critical_battery_pct
+        # True: keep sending move(0, 0, 0) while standing with nothing to do, for a robot
+        # that lies down when it hears nothing from the SDK. False: go quiet.
+        self.idle_keepalive = idle_keepalive
         self._now = now
 
         self.state = IDLE
@@ -181,9 +185,13 @@ class BridgeLogic:
             self._zeros_until = now + self.stop_hold
         # Command is zero or stale: send explicit zeros for a moment so the
         # robot stops, then go quiet and let it stand.
-        if now < self._zeros_until:
+        if self.idle_keepalive or now < self._zeros_until:
             return self._send(cmd)
         return None
+
+    def status(self):
+        """One word for people and other nodes: what the bridge is doing now."""
+        return "estop" if self.estop else self.state
 
     def _send(self, cmd):
         self.last_error = self.sdk.move(*cmd)

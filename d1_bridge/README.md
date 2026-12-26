@@ -8,6 +8,8 @@ high-level interface of the official SDK
 under ROS 2 or against a real robot.** Do the first run with the robot on a stand or held
 by its handle, with the caps in `config/d1_bridge.yaml` left low.
 
+**Full guide: [docs/ROS2_BRIDGE.md](../docs/ROS2_BRIDGE.md)** ([PDF](../docs/pdf/ROS2_BRIDGE.pdf)).
+
 ## Interface
 
 | Direction | Name | Type | Notes |
@@ -19,6 +21,7 @@ by its handle, with the caps in `config/d1_bridge.yaml` left low.
 | out | `joint_states` | `sensor_msgs/JointState` | 12 joints, order FR, FL, RR, RL |
 | out | `battery_state` | `sensor_msgs/BatteryState` | 1 Hz |
 | out | `ctrl_mode` | `std_msgs/UInt32` | 0 damping, 1 standing, 18 moving, 21 action, 51 lying |
+| out | `bridge_state` | `std_msgs/String` | `idle`, `settling`, `active`, `stopping`, `estop`; 1 Hz |
 | out | tf `odom` -> `base_link` | | turn off with `publish_odom_tf: false` |
 | service | `stand_up`, `lie_down` | `std_srvs/Trigger` | |
 
@@ -44,7 +47,7 @@ by its handle, with the caps in `config/d1_bridge.yaml` left low.
 
    ```bash
    sudo apt install libboost-all-dev libeigen3-dev
-   git clone https://github.com/AgibotTech/agibot_D1_Edu-Ultra ~/agibot_D1_Edu-Ultra
+   ln -s "$(pwd)/third_party/agibot_sdk" ~/agibot_D1_Edu-Ultra   # the SDK copy stored in this repository
    mkdir -p ~/d1_ws/src && cp -r d1_bridge ~/d1_ws/src/   # see ../SETUP.md for the full install
    cd ~/d1_ws && colcon build --symlink-install && source install/setup.bash
    ```
@@ -83,10 +86,10 @@ folder to the loader path before launching, for example
 - **Idle behaviour.** When the command is zero the bridge sends `move(0, 0, 0)` for 0.5 s
   and then sends nothing. AGIBOT's FAQ says the robot lies down if it gets no SDK data for
   3 s, but their interactive demo stands idle without sending anything, so this is expected
-  to be fine. If the robot lies down while idle, that assumption is wrong.
+  to be fine. If the robot lies down while idle, set `idle_keepalive: true`, which keeps
+  sending zero speed.
 - **Odometry quality.** `odom` is whatever the robot's `getPosition()` reports. Measure its
-  drift before relying on it; with a LiDAR, use FAST-LIO2's odometry instead and set
-  `publish_odom_tf: false`.
+  drift before relying on it.
 - **IMU frame.** `imu_link` is assumed to coincide with the body frame (x forward, y left,
   z up). Add a static transform `base_link` -> `imu_link` to match your URDF.
 - **Joint names.** They are `FR_abad_joint` ... `RL_knee_joint`; change `joint_suffixes` to

@@ -2,7 +2,8 @@ d1_bridge:
   ros__parameters:
     use_mock: false                 # true = run with a fake robot, no hardware needed
 
-    # Path to the "lib" folder of https://github.com/AgibotTech/agibot_D1_Edu-Ultra
+    # Path to the "lib" folder of AGIBOT's SDK. A copy is stored in this repository at
+    # third_party/agibot_sdk; the install guide links it to this place.
     sdk_lib_path: "~/agibot_D1_Edu-Ultra/lib"
 
     # Network. Ethernet values shown; for Wi-Fi use robot 192.168.234.1 and your 192.168.234.x.
@@ -20,6 +21,9 @@ d1_bridge:
     state_rate: 50.0                # Hz, IMU / odom / joints (high-level max is 50)
     cmd_timeout: 0.5                # s without cmd_vel before the robot is stopped
     settle_time: 3.0                # s to wait after stand_up before accepting cmd_vel
+    # false: when standing with nothing to do, the bridge sends nothing.
+    # true:  it keeps sending "zero speed". Use if the robot lies down by itself when idle.
+    idle_keepalive: false
 
     low_battery_pct: 20             # warn
     critical_battery_pct: 10        # stop and lie down
@@ -27,8 +31,8 @@ d1_bridge:
     odom_frame: "odom"
     base_frame: "base_link"
     imu_frame: "imu_link"
-    # Set false once FAST-LIO2 (or another SLAM) publishes odom -> base_link,
-    # otherwise two nodes fight over the same transform.
+    # Set false only if another node publishes odom -> base_link (for example a LiDAR
+    # odometry package); otherwise two nodes fight over the same transform.
     publish_odom_tf: true
 
     # Joint names are <FR|FL|RR|RL> + suffix. Change to match your URDF.

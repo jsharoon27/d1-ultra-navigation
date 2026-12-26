@@ -135,3 +135,29 @@ def test_mock_integrates_pose():
     logic.tick()
     clock.t += 0.4
     assert abs(sdk.getPosition()[0] - 0.2) < 1e-6
+
+
+def test_idle_keepalive_keeps_sending_zeros():
+    clock = Clock()
+    sdk = MockHighLevel(now=clock)
+    logic = BridgeLogic(sdk, idle_keepalive=True, now=clock)
+    logic.stand_up()
+    clock.t += 3.1
+    logic.tick()
+    clock.t += 5.0                                  # long after any command
+    assert logic.tick() == (0.0, 0.0, 0.0)
+    assert moves(sdk)[-1] == ("move", 0.0, 0.0, 0.0)
+
+
+def test_status_word():
+    logic, _, clock = make()
+    assert logic.status() == "idle"
+    logic.stand_up()
+    assert logic.status() == "settling"
+    clock.t += 3.1
+    logic.tick()
+    assert logic.status() == "active"
+    logic.set_estop(True)
+    assert logic.status() == "estop"
+    logic.set_estop(False)
+    assert logic.status() == "idle"
