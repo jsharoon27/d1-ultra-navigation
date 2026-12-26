@@ -95,7 +95,8 @@ def test_no_overlap_and_file_round_trip(tmp_path, capsys):
     with open(ref, "w", encoding="utf-8") as f:
         for stamp, q in zip(t, p):
             f.write("%.6f %.6f %.6f %.6f 0 0 0 1\n" % (stamp, q[0], q[1], q[2]))
-    result = at.main(["--slam", slam, "--reference", ref, "--out", out, "--plot", picture])
+    result = at.main(["--slam", slam, "--reference", ref, "--out", out, "--plot", picture,
+                      "--camera", "0", "0", "0"])           # the reference is the same point
     assert result["scale"] == pytest.approx(0.37, rel=1e-3)
     assert "metres per SLAM unit" in capsys.readouterr().out
     back_t, back_p = at.load_tum(out)
