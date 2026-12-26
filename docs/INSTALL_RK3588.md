@@ -358,6 +358,8 @@ For another LiDAR brand, run its own driver so that it publishes `/scan`, and ad
 
 ## 12. Optional: ORB-SLAM3 camera SLAM
 
+Short version; the full guide is [ORBSLAM3_CAMERA.md](ORBSLAM3_CAMERA.md).
+
 Experimental. One camera gives a map with no real-world scale, and tracking is fragile on a
 walking robot. It needs about 4 GB of free RAM.
 

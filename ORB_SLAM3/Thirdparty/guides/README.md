@@ -84,3 +84,8 @@ or flag set between them is the usual cause of crashes at start-up.
 - A single camera gives a map with no real-world scale, and tracking on a walking robot's
   compressed video will be fragile. Treat it as an experiment beside the LiDAR build, not a
   replacement for it.
+
+## Using ORB-SLAM3 on the robot
+
+See [docs/ORBSLAM3_CAMERA.md](../../../docs/ORBSLAM3_CAMERA.md) for building, running on the
+D1 Ultra's camera, and measuring the result.

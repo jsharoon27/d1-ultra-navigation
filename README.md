@@ -35,6 +35,7 @@ testing, with the robot held or on a stand.
 | 2D LiDAR mapping and navigation | [docs/LIDAR_NAVIGATION.md](docs/LIDAR_NAVIGATION.md) | [PDF](docs/pdf/LIDAR_NAVIGATION.pdf) |
 | Object detection on the NPU | [docs/NPU_OBJECT_DETECTION.md](docs/NPU_OBJECT_DETECTION.md) | [PDF](docs/pdf/NPU_OBJECT_DETECTION.pdf) |
 | AprilTag localisation | [docs/APRILTAG_LOCALISATION.md](docs/APRILTAG_LOCALISATION.md) | [PDF](docs/pdf/APRILTAG_LOCALISATION.pdf) |
+| ORB-SLAM3 on the robot camera | [docs/ORBSLAM3_CAMERA.md](docs/ORBSLAM3_CAMERA.md) | [PDF](docs/pdf/ORBSLAM3_CAMERA.pdf) |
 | Camera calibration | [docs/CAMERA_CALIBRATION.md](docs/CAMERA_CALIBRATION.md) | [PDF](docs/pdf/CAMERA_CALIBRATION.pdf) |
 | RK3588 working manual | [docs/RK3588_MANUAL.md](docs/RK3588_MANUAL.md) | [PDF](docs/pdf/RK3588_MANUAL.pdf) |
 | Leg motor control and EtherCAT | [docs/ETHERCAT_LEG_MOTOR_MANUAL.md](docs/ETHERCAT_LEG_MOTOR_MANUAL.md) | [PDF](docs/pdf/ETHERCAT_LEG_MOTOR_MANUAL.pdf) |

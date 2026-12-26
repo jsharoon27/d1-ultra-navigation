@@ -147,6 +147,9 @@ the model knows. Do not rely on it as a safety stop.
 
 ## 7. Experiment with ORB-SLAM3
 
+Short version. Building, a no-ROS first test on recorded video, how to move the robot, real
+scale, tuning and troubleshooting are in [ORBSLAM3_CAMERA.md](ORBSLAM3_CAMERA.md).
+
 1. Build ORB-SLAM3: [ORB_SLAM3/Thirdparty/guides/README.md](../ORB_SLAM3/Thirdparty/guides/README.md).
 2. Make a settings file from your calibration:
 
