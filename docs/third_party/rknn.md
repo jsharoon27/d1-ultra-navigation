@@ -32,7 +32,7 @@ Ultralytics way has a different output layout and will not decode correctly.
 
 ```bash
 pip install rknn-toolkit-lite2
-sudo cp third_party/rknn-toolkit2/rknpu2/runtime/Linux/librknn_api/aarch64/librknnrt.so /usr/lib/
+sudo cp third_party/rknn_model_zoo/3rdparty/rknpu2/Linux/aarch64/librknnrt.so /usr/lib/   # stored in this repository
 sudo cat /sys/kernel/debug/rknpu/version      # the kernel's NPU driver
 ```
 
@@ -51,3 +51,10 @@ Then run `d1_detection` with `model_path:=/path/to/yolov8.rknn`.
 
 **Expectation.** YOLOv8n at 640x640 on an RK3588 NPU typically runs at tens of frames per
 second, far faster than the 15 the camera node publishes. Not measured here.
+
+**What is and is not stored in this repository.** The RKNN Model Zoo is copied in at
+`third_party/rknn_model_zoo`, including the NPU runtime library and headers under its
+`3rdparty/rknpu2`. RKNN Toolkit2 itself (the converter, the `rknn-toolkit-lite2` Python
+package and Rockchip's PDF guides) is only linked: its licence does not grant the right to
+redistribute it. Get it with `pip` as above, or
+`git submodule update --init --depth 1 third_party/rknn-toolkit2`.

@@ -28,7 +28,7 @@ None of it has been run under ROS 2 or on the robot. Run the tests with
 
 ## Third-party projects, and whether they fit this robot
 
-Sources are linked under `third_party/` (see [THIRD_PARTY.md](../THIRD_PARTY.md)); each has
+Sources are stored under `third_party/` (see [THIRD_PARTY.md](../THIRD_PARTY.md)); each has
 a guide in [docs/third_party](third_party). The libraries they depend on are in
 [third_party/libraries.md](third_party/libraries.md), and their papers in
 [PUBLICATIONS.md](PUBLICATIONS.md).

@@ -52,7 +52,8 @@ Regenerate the PDFs with `python3 scripts/make_pdfs.py` (needs `reportlab`).
 | [docs](docs) | Guides, project catalogue, official references |
 | [docs/third_party](docs/third_party) | A guide for each linked third-party project |
 | [ORB_SLAM3](ORB_SLAM3) | ORB-SLAM3 v1.0 with Pangolin, OpenCV and Eigen sources, and their guides |
-| [third_party](third_party) | Thirteen outside projects, and 14 libraries they depend on (`third_party/libs`), as pinned git submodules |
+| [third_party](third_party) | Twelve outside projects and 19 libraries they depend on (`third_party/libs`), copied in at pinned versions. One more, Rockchip's toolkit, is a link because its licence does not allow copying |
+| [docs/papers](docs/papers) | Nine openly licensed papers; the rest are linked from [docs/PUBLICATIONS.md](docs/PUBLICATIONS.md) |
 | [THIRD_PARTY.md](THIRD_PARTY.md) | Sources, exact versions and licences of all outside code |
 
 ## Get the code
@@ -60,9 +61,23 @@ Regenerate the PDFs with `python3 scripts/make_pdfs.py` (needs `reportlab`).
 ```bash
 git clone https://github.com/jsharoon27/d1-ultra-navigation.git
 cd d1-ultra-navigation
-# optional: fetch the linked third-party sources (rknn-toolkit2 alone is over 1 GB)
-git submodule update --init --depth 1 third_party/agibot_sdk third_party/sllidar_ros2
 ```
+
+All third-party source is in the clone (about 1.6 GB), apart from Rockchip's RKNN Toolkit2,
+whose licence does not allow it to be copied here:
+
+```bash
+git submodule update --init --depth 1 third_party/rknn-toolkit2    # optional, over 2 GB
+```
+
+Build the stored libraries from the stored sources, with nothing downloaded:
+
+```bash
+scripts/build_third_party.sh            # core set; see the script's header for the others
+```
+
+A compiler, CMake, ROS 2 Humble, Boost, SuiteSparse, SQLite, OpenGL and PyTorch still come
+from the operating system or `pip`; they are not stored here.
 
 ## Test
 

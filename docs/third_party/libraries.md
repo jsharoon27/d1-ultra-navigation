@@ -1,21 +1,28 @@
 # Libraries the third-party projects depend on
 
 Each outside project in this repository needs its own libraries. This page lists them per
-project, says how to get each one, and links the source where it is pinned under
-`third_party/libs/`.
+project and says how to get each one. Their sources are in this repository under
+`third_party/libs/` (and `ORB_SLAM3/Thirdparty/` for Eigen, OpenCV and Pangolin).
 
-**For a working system, install from packages.** On Ubuntu 22.04 with ROS 2 Humble almost
-all of these come from `apt` or `rosdep` in minutes, already built for the RK3588. The
-linked sources are for reading the code, or for building a version the packages do not
-offer.
+Two ways to get a working system:
+
+- **From packages (fastest).** On Ubuntu 22.04 with ROS 2 Humble almost all of these come
+  from `apt` or `rosdep` in minutes, already built for the RK3588.
+- **From the copies in this repository**, with nothing downloaded:
 
 ```bash
-git submodule update --init --depth 1 third_party/libs/ceres-solver    # fetch one
+scripts/build_third_party.sh                 # eigen gflags glog ceres yaml-cpp nlohmann-json xtl xsimd xtensor
+scripts/build_third_party.sh slam            # opencv pangolin g2o fbow orbslam3 stella_vslam
+scripts/build_third_party.sh nav             # behaviortree ompl apriltag
 ```
 
-Versions pinned here are release tags chosen to match what Ubuntu 22.04 and Humble ship,
-as far as I know; `apt show <package>` on your board is the authority. Dependency lists
-come from each project's build files at the commit linked in this repository.
+  Results go to `third_party/_install`; pass `-DCMAKE_PREFIX_PATH=<repo>/third_party/_install`
+  to other CMake projects. The script's header lists the few system packages each target
+  still needs. **Tested:** see "What has been built" at the end of this page.
+
+Versions here are release tags chosen to match what Ubuntu 22.04 and Humble ship, as far as
+I know; `apt show <package>` on your board is the authority. Dependency lists come from
+each project's build files at the commit stored in this repository.
 
 ## Per project
 
@@ -24,8 +31,8 @@ come from each project's build files at the commit linked in this repository.
 | ORB-SLAM3 | Eigen, OpenCV, Pangolin, Boost.Serialization, OpenSSL; bundles DBoW2, g2o, Sophus | Yes: `ORB_SLAM3/Thirdparty/`, with [guides](../../ORB_SLAM3/Thirdparty/guides) |
 | OpenVINS | Eigen, OpenCV 3 or 4, Boost (system, filesystem, thread, date_time), Ceres Solver; ROS 1 or ROS 2 optional | Eigen and OpenCV; Ceres linked below |
 | VINS-Mono | ROS 1 (catkin), Eigen, OpenCV, Ceres Solver; bundles DBoW, DUtils, DVision | Eigen and OpenCV; Ceres linked below |
-| stella_vslam | Eigen 3.3+, OpenCV 3.3.1+ or 4, yaml-cpp, g2o, SQLite3, OpenMP, FBoW and tinycolormap (its own submodules); bundles spdlog and nlohmann-json | Eigen and OpenCV; the rest linked below |
-| RKNN Model Zoo | RKNN Toolkit2 (PC) or its runtime (board); bundles OpenCV, librga, libjpeg-turbo, stb_image and others in its `3rdparty/`; Rockchip's YOLOv8 fork to export models | Toolkit at `third_party/rknn-toolkit2`; fork linked below |
+| stella_vslam | Eigen 3.3+, OpenCV 3.3.1+ or 4, yaml-cpp, g2o, SQLite3, OpenMP, FBoW and tinycolormap (copied into its `3rd/` folder); bundles spdlog and nlohmann-json | Eigen and OpenCV; the rest linked below |
+| RKNN Model Zoo | RKNN Toolkit2 (PC) or its runtime (board); bundles OpenCV, librga, libjpeg-turbo, stb_image and others in its `3rdparty/`; Rockchip's YOLOv8 fork to export models | Runtime library in the Model Zoo's `3rdparty/rknpu2`; the Toolkit itself is a link (licence); fork below |
 | ViNT / NoMaD | PyTorch + torchvision with CUDA, diffusion_policy, diffusers 0.11.1, efficientnet-pytorch, vit-pytorch, warmup-scheduler, plus ROS 1 for its deployment scripts | Linked below, except PyTorch |
 | Nav2 (Humble) | ROS 2 Humble, BehaviorTree.CPP v3, OMPL, Ceres Solver, Eigen, xtensor and xsimd, nlohmann-json | Linked below |
 | AgiBot_D1_Controller_ROS2 | ROS 2 only (`rclcpp`, `geometry_msgs`, `nav_msgs`, `std_msgs`, `tf2`); bundles the AGIBOT SDK libraries | Nothing more needed |
@@ -64,14 +71,14 @@ DBoW2; its vocabulary file is in FBoW's format, not ORB-SLAM3's.
 
 - Source: `third_party/libs/FBoW` (stella-cv's fork), the commit stella_vslam pins.
   Licence: MIT.
-- Install: normally fetched and built as stella_vslam's own submodule; no separate step.
+- Install: built as part of stella_vslam from `third_party/stella_vslam/3rd/FBoW`; no separate step.
 
 ### tinycolormap
 
 Header-only colour maps, used by stella_vslam's viewers.
 
 - Source: `third_party/libs/tinycolormap`, the commit stella_vslam pins. Licence: MIT.
-- Install: none; it is a submodule of stella_vslam.
+- Install: none; stella_vslam uses the copy in its `3rd/` folder.
 
 ### yaml-cpp
 
@@ -102,8 +109,8 @@ Reeds-Shepp curves).
 NumPy-style arrays for C++. Nav2's MPPI controller is written with it.
 
 - Install: `sudo apt install libxtensor-dev libxsimd-dev`
-- Source: `third_party/libs/xtensor`, tag `0.23.10`. Licence: BSD-3-Clause. xsimd is not
-  linked here; it comes with the package.
+- Source: `third_party/libs/xtensor` (tag `0.23.10`), with `third_party/libs/xtl` (0.7.4)
+  and `third_party/libs/xsimd` (7.6.0), which it needs. Licence: BSD-3-Clause.
 - Watch for: only needed if you use the MPPI controller. `d1_navigation` uses DWB.
 
 ### diffusion_policy
@@ -152,16 +159,47 @@ and `d1_detection` expect. Used on a PC, not on the robot.
 - Use: follow `third_party/rknn_model_zoo/examples/yolov8/README.md`, then convert the
   exported ONNX with RKNN Toolkit2 ([rknn.md](rknn.md)).
 
-## Not linked: install from packages
+### glog and gflags
+
+Google's logging and command-line flag libraries. Ceres needs both.
+
+- Install: `sudo apt install libgoogle-glog-dev libgflags-dev`
+- Source: `third_party/libs/glog` (v0.6.0), `third_party/libs/gflags` (v2.2.2). Licence: BSD-3-Clause.
+
+### nlohmann-json
+
+Header-only JSON for C++. Nav2's Smac planner reads its lattice files with it.
+
+- Install: `sudo apt install nlohmann-json3-dev`
+- Source: `third_party/libs/nlohmann-json`, tag `v3.10.5`. Licence: MIT.
+
+## Not stored here: install from packages
 
 | Library | Used by | Install |
 | --- | --- | --- |
 | Boost | OpenVINS, ORB-SLAM3 | `sudo apt install libboost-all-dev` |
 | SQLite3 | stella_vslam (map database) | `sudo apt install libsqlite3-dev` |
 | SuiteSparse / CXSparse | g2o, Ceres | `sudo apt install libsuitesparse-dev` |
-| glog, gflags | Ceres | `sudo apt install libgoogle-glog-dev libgflags-dev` |
-| nlohmann-json | Nav2 Smac planner | `sudo apt install nlohmann-json3-dev` |
 | OpenSSL | ORB-SLAM3 | `sudo apt install libssl-dev` |
 | PyTorch, torchvision | ViNT / NoMaD | From pytorch.org for your CUDA version; not usable on the RK3588's GPU |
 | ROS 1 (Noetic) | VINS-Mono, ViNT deployment scripts | Needs Ubuntu 20.04, or Docker on 22.04 |
 | ROS 2 Humble | Nav2, the controller, this repository's packages | `sudo apt install ros-humble-desktop` or `ros-humble-ros-base` |
+
+## What has been built
+
+`scripts/build_third_party.sh` was run once, on a development PC, against the copies in
+this repository with nothing downloaded. That PC runs a much newer toolchain than the
+robot's Ubuntu 22.04 (GCC 15 and CMake 4 instead of GCC 11 and CMake 3.22), so this shows
+the sources are complete and the script's steps are right, not that the result is
+identical on the RK3588.
+
+| Target | Result |
+| --- | --- |
+| eigen, gflags, glog, ceres, nlohmann-json, xtl, xsimd, xtensor | Built and installed |
+| g2o | Built and installed, without CSparse (SuiteSparse was not on that PC). stella_vslam needs the CSparse parts: install `libsuitesparse-dev` first |
+| apriltag, behaviortree | Built and installed |
+| yaml-cpp 0.7.0 | **Failed on GCC 15**: `uint16_t was not declared` in `src/emitterutils.cpp`. This release predates GCC 13's stricter headers; it is the version Ubuntu 22.04 ships and is expected to build with its GCC 11. On a newer compiler, add `-DCMAKE_CXX_FLAGS="-include cstdint"` |
+| opencv, pangolin, fbow, ompl, orbslam3, stella_vslam | **Not built.** They need system packages (OpenGL, Boost, SQLite) that were not on that PC, and OpenCV takes about an hour |
+
+On CMake 4 or newer, old projects also need `export CMAKE_POLICY_VERSION_MINIMUM=3.5`.
+Nothing here has been built on an RK3588 or under ROS 2.

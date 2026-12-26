@@ -1,8 +1,11 @@
 # Publications behind the projects
 
 The papers each project asks you to cite, plus the papers its main methods come from.
-Papers are linked, not copied: they belong to their authors and publishers. The arXiv
-links are free to read.
+Nine of them are stored in [papers](papers), because their authors published them under
+Creative Commons licences that allow copying. The rest are linked: I checked each one's
+licence, and it does not let anyone but the publisher re-distribute the PDF. Every arXiv
+link is free to read, and `python3 scripts/fetch_papers.py` downloads them all for your
+own use.
 
 **How this list was checked.** Every arXiv number below was looked up on arXiv and its
 title and authors matched. Entries without an arXiv link (venue, volume, pages, year) are
@@ -94,6 +97,75 @@ stella_vslam is the community continuation of OpenVSLAM.
 | --- | --- |
 | R. Murai, E. Dexheimer, A. J. Davison. "MASt3R-SLAM: Real-Time Dense SLAM with 3D Reconstruction Priors." CVPR 2025. | <https://arxiv.org/abs/2412.12392> |
 
+## More on ORB-SLAM3's parts
+
+| Paper | Where |
+| --- | --- |
+| Raul Mur-Artal, Juan D. Tardos. "Visual-Inertial Monocular SLAM with Map Reuse." | <https://arxiv.org/abs/1610.05949> |
+| Carlos Campos, José M. M. Montiel, Juan D. Tardós. "Inertial-Only Optimization for Visual-Inertial Initialization." | <https://arxiv.org/abs/2003.05766> |
+| Richard Elvira, Juan D. Tardós, J. M. M. Montiel. "ORBSLAM-Atlas: a robust and accurate multi-map system." | <https://arxiv.org/abs/1908.11585> |
+
+## Mathematics and proofs behind state estimation
+
+The two papers by Solà are stored in [papers](papers); they derive the rotation, Lie-group
+and error-state Kalman filter mathematics that every SLAM system above relies on, with
+full proofs.
+
+| Paper | Where |
+| --- | --- |
+| Joan Solà. "Quaternion kinematics for the error-state Kalman filter." (stored) | <https://arxiv.org/abs/1711.02508> |
+| Joan Solà, Jeremie Deray, Dinesh Atchuthan. "A micro Lie theory for state estimation in robotics." (stored) | <https://arxiv.org/abs/1812.01537> |
+| Cesar Cadena, Luca Carlone, Henry Carrillo et al.. "Past, Present, and Future of Simultaneous Localization And Mapping: Towards the Robust-Perception Age." | <https://arxiv.org/abs/1606.05830> |
+
+## Other SLAM and odometry systems mentioned in this project
+
+| Paper | Where |
+| --- | --- |
+| Zachary Teed, Jia Deng. "DROID-SLAM: Deep Visual SLAM for Monocular, Stereo, and RGB-D Cameras." | <https://arxiv.org/abs/2108.10869> |
+| Zachary Teed, Lahav Lipson, Jia Deng. "Deep Patch Visual Odometry." | <https://arxiv.org/abs/2208.04726> |
+| Vincent Leroy, Yohann Cabon, Jérôme Revaud. "Grounding Image Matching in 3D with MASt3R." | <https://arxiv.org/abs/2406.09756> |
+| Shuzhe Wang, Vincent Leroy, Yohann Cabon, Boris Chidlovskii, Jerome Revaud. "DUSt3R: Geometric 3D Vision Made Easy." | <https://arxiv.org/abs/2312.14132> |
+| Tong Qin, Jie Pan, Shaozu Cao, Shaojie Shen. "A General Optimization-based Framework for Local Odometry Estimation with Multiple Sensors." | <https://arxiv.org/abs/1901.03638> |
+| Antoni Rosinol, Marcus Abate, Yun Chang, Luca Carlone. "Kimera: an Open-Source Library for Real-Time Metric-Semantic Localization and Mapping." | <https://arxiv.org/abs/1910.02490> |
+| Jakob Engel, Vladlen Koltun, Daniel Cremers. "Direct Sparse Odometry." | <https://arxiv.org/abs/1607.02565> |
+| Daniel DeTone, Tomasz Malisiewicz, Andrew Rabinovich. "SuperPoint: Self-Supervised Interest Point Detection and Description." | <https://arxiv.org/abs/1712.07629> |
+| Ignacio Vizzo, Tiziano Guadagnino, Benedikt Mersch et al.. "KISS-ICP: In Defense of Point-to-Point ICP -- Simple, Accurate, and Robust Registration If Done the Right Way." | <https://arxiv.org/abs/2209.15397> |
+| Wei Xu, Yixi Cai, Dongjiao He, Jiarong Lin, Fu Zhang. "FAST-LIO2: Fast Direct LiDAR-inertial Odometry." | <https://arxiv.org/abs/2107.06829> |
+| Tixiao Shan, Brendan Englot, Drew Meyers et al.. "LIO-SAM: Tightly-coupled Lidar Inertial Odometry via Smoothing and Mapping." | <https://arxiv.org/abs/2007.00258> |
+
+## Legged robots: control, learning and state estimation
+
+| Paper | Where |
+| --- | --- |
+| Donghyun Kim, Jared Di Carlo, Benjamin Katz, Gerardo Bledt, Sangbae Kim. "Highly Dynamic Quadruped Locomotion via Whole-Body Impulse Control and Model Predictive Control." | <https://arxiv.org/abs/1909.06586> |
+| Nikita Rudin, David Hoeller, Philipp Reist, Marco Hutter. "Learning to Walk in Minutes Using Massively Parallel Deep Reinforcement Learning." | <https://arxiv.org/abs/2109.11978> |
+| Joonho Lee, Jemin Hwangbo, Lorenz Wellhausen, Vladlen Koltun, Marco Hutter. "Learning Quadrupedal Locomotion over Challenging Terrain." | <https://arxiv.org/abs/2010.11251> |
+| Ashish Kumar, Zipeng Fu, Deepak Pathak, Jitendra Malik. "RMA: Rapid Motor Adaptation for Legged Robots." | <https://arxiv.org/abs/2107.04034> |
+| Gabriel B Margolis, Pulkit Agrawal. "Walk These Ways: Tuning Robot Control for Generalization with Multiplicity of Behavior." (stored) | <https://arxiv.org/abs/2212.03238> |
+| Ross Hartley, Maani Ghaffari, Ryan M. Eustice, Jessy W. Grizzle. "Contact-Aided Invariant Extended Kalman Filtering for Robot State Estimation." | <https://arxiv.org/abs/1904.09251> |
+| Ross Hartley, Josh Mangelson, Lu Gan et al.. "Legged Robot State-Estimation Through Combined Forward Kinematic and Preintegrated Contact Factors." | <https://arxiv.org/abs/1712.05873> |
+
+## Object detection and diffusion models
+
+| Paper | Where |
+| --- | --- |
+| Joseph Redmon, Santosh Divvala, Ross Girshick, Ali Farhadi. "You Only Look Once: Unified, Real-Time Object Detection." | <https://arxiv.org/abs/1506.02640> |
+| Joseph Redmon, Ali Farhadi. "YOLOv3: An Incremental Improvement." | <https://arxiv.org/abs/1804.02767> |
+| Alexey Bochkovskiy, Chien-Yao Wang, Hong-Yuan Mark Liao. "YOLOv4: Optimal Speed and Accuracy of Object Detection." | <https://arxiv.org/abs/2004.10934> |
+| Jonathan Ho, Ajay Jain, Pieter Abbeel. "Denoising Diffusion Probabilistic Models." | <https://arxiv.org/abs/2006.11239> |
+
+## Theses
+
+Linked only: universities let you read and download these, not re-publish them.
+
+| Thesis | Where | Checked |
+| --- | --- | --- |
+| B. G. Katz. "A low cost modular actuator for dynamic robots." S.M. thesis, MIT, 2018. The actuator design and the position / velocity / kp / kd / torque command that robot-dog motors use. | <https://dspace.mit.edu/handle/1721.1/118671> | Record found |
+| D. Gálvez-López. "Place and Object Recognition for Real-time Visual Mapping." PhD thesis, Universidad de Zaragoza, 2013. (DBoW2) | <https://zaguan.unizar.es/record/10463> | Record found |
+| R. Mur-Artal. PhD thesis on ORB-SLAM, Universidad de Zaragoza, 2017. | Search <https://zaguan.unizar.es> | Not found in my search; title not confirmed |
+| M. Bloesch. PhD thesis on state estimation for legged robots, ETH Zurich. | Search <https://www.research-collection.ethz.ch> | From memory, not checked |
+| E. Olson. PhD thesis on robust robotic mapping, MIT, 2008. | Search <https://dspace.mit.edu> | From memory, not checked |
+
 ## Projects with no paper
 
 | Project | Cite as |
@@ -104,6 +176,18 @@ stella_vslam is the community continuation of OpenVSLAM.
 | AgiBot_D1_Controller_ROS2 | Software; cite the repository |
 | AGIBOT D1 SDK | Software, AGIBOT; cite the repository |
 | Pangolin, Sophus, FBoW, yaml-cpp, BehaviorTree.CPP | Software; cite the repositories |
+
+## Manufacturer guides
+
+| Guide | Where | Stored here? |
+| --- | --- | --- |
+| AGIBOT D1 SDK documentation (API, deployment, FAQ, camera stream) | `third_party/agibot_sdk/docs/` | Yes, with the SDK (BSD-3-Clause) |
+| RKNN Model Zoo guides and per-model READMEs | `third_party/rknn_model_zoo/` | Yes (Apache-2.0) |
+| Ceres, g2o, OMPL, BehaviorTree.CPP, OpenCV, Eigen, Nav2 documentation sources | In each project's `doc` or `docs` folder | Yes, with each project |
+| RKNN Toolkit2 user guide and API reference PDFs | `third_party/rknn-toolkit2/doc/` after fetching the link | No: Rockchip's licence limits them to internal use |
+| RK3588 datasheet and Technical Reference Manual | See [RK3588_MANUAL.md](RK3588_MANUAL.md), section 15 | No: Rockchip's copyright |
+| EtherCAT brochure, protocol poster, ETG.1000, ETG.6010 | See [ETHERCAT_LEG_MOTOR_MANUAL.md](ETHERCAT_LEG_MOTOR_MANUAL.md), section 15 | No: EtherCAT Technology Group's copyright |
+| CiA 402 drive profile | <https://www.can-cia.org> | No: CAN in Automation's copyright |
 
 ## Reading order for this robot
 

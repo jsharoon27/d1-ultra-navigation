@@ -1,0 +1,7 @@
+name: xtensor
+channels:
+  - conda-forge
+dependencies:
+  - xtensor=0.23.10
+  - xtensor-blas=0.19.1
+  - xeus-cling=0.12.1

@@ -4,3 +4,6 @@ __pycache__/
 /build/
 /install/
 /log/
+/third_party/_build/
+/third_party/_install/
+/docs/papers/local/

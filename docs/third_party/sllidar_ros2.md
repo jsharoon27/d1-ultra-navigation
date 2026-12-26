@@ -12,7 +12,7 @@ reads the scanner over USB serial and publishes `sensor_msgs/LaserScan` on `/sca
 **Build.** It is not packaged for `apt`, so build it in your workspace:
 
 ```bash
-git submodule update --init --depth 1 third_party/sllidar_ros2
+# the driver is already in this repository at third_party/sllidar_ros2
 ln -s "$(pwd)/third_party/sllidar_ros2" ~/d1_ws/src/sllidar_ros2
 cd ~/d1_ws && colcon build --packages-select sllidar_ros2
 sudo usermod -aG dialout $USER     # then log out and in

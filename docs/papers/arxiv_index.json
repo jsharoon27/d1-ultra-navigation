@@ -1,0 +1,476 @@
+{
+ "2007.11898": {
+  "title": "ORB-SLAM3: An Accurate Open-Source Library for Visual, Visual-Inertial and Multi-Map SLAM",
+  "authors": [
+   "Carlos Campos",
+   "Richard Elvira",
+   "Juan J. Gómez Rodríguez",
+   "José M. M. Montiel",
+   "Juan D. Tardós"
+  ],
+  "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+ },
+ "1610.06475": {
+  "title": "ORB-SLAM2: an Open-Source SLAM System for Monocular, Stereo and RGB-D Cameras",
+  "authors": [
+   "Raul Mur-Artal",
+   "Juan D. Tardos"
+  ],
+  "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+ },
+ "1502.00956": {
+  "title": "ORB-SLAM: a Versatile and Accurate Monocular SLAM System",
+  "authors": [
+   "Raul Mur-Artal",
+   "J. M. M. Montiel",
+   "Juan D. Tardos"
+  ],
+  "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+ },
+ "1708.03852": {
+  "title": "VINS-Mono: A Robust and Versatile Monocular Visual-Inertial State Estimator",
+  "authors": [
+   "Tong Qin",
+   "Peiliang Li",
+   "Shaojie Shen"
+  ],
+  "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+ },
+ "1512.02363": {
+  "title": "On-Manifold Preintegration for Real-Time Visual-Inertial Odometry",
+  "authors": [
+   "Christian Forster",
+   "Luca Carlone",
+   "Frank Dellaert",
+   "Davide Scaramuzza"
+  ],
+  "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+ },
+ "1910.01122": {
+  "title": "OpenVSLAM: A Versatile Visual SLAM Framework",
+  "authors": [
+   "Shinya Sumikura",
+   "Mikiya Shibuya",
+   "Ken Sakurada"
+  ],
+  "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+ },
+ "2306.14846": {
+  "title": "ViNT: A Foundation Model for Visual Navigation",
+  "authors": [
+   "Dhruv Shah",
+   "Ajay Sridhar",
+   "Nitish Dashora",
+   "Kyle Stachowicz",
+   "Kevin Black",
+   "Noriaki Hirose",
+   "Sergey Levine"
+  ],
+  "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+ },
+ "2310.07896": {
+  "title": "NoMaD: Goal Masked Diffusion Policies for Navigation and Exploration",
+  "authors": [
+   "Ajay Sridhar",
+   "Dhruv Shah",
+   "Catherine Glossop",
+   "Sergey Levine"
+  ],
+  "license": "http://creativecommons.org/licenses/by/4.0/"
+ },
+ "2210.03370": {
+  "title": "GNM: A General Navigation Model to Drive Any Robot",
+  "authors": [
+   "Dhruv Shah",
+   "Ajay Sridhar",
+   "Arjun Bhorkar",
+   "Noriaki Hirose",
+   "Sergey Levine"
+  ],
+  "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+ },
+ "2303.04137": {
+  "title": "Diffusion Policy: Visuomotor Policy Learning via Action Diffusion",
+  "authors": [
+   "Cheng Chi",
+   "Zhenjia Xu",
+   "Siyuan Feng",
+   "Eric Cousineau",
+   "Yilun Du",
+   "Benjamin Burchfiel",
+   "Russ Tedrake",
+   "Shuran Song"
+  ],
+  "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+ },
+ "1905.11946": {
+  "title": "EfficientNet: Rethinking Model Scaling for Convolutional Neural Networks",
+  "authors": [
+   "Mingxing Tan",
+   "Quoc V. Le"
+  ],
+  "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+ },
+ "2010.11929": {
+  "title": "An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale",
+  "authors": [
+   "Alexey Dosovitskiy",
+   "Lucas Beyer",
+   "Alexander Kolesnikov",
+   "Dirk Weissenborn",
+   "Xiaohua Zhai",
+   "Thomas Unterthiner",
+   "Mostafa Dehghani",
+   "Matthias Minderer",
+   "Georg Heigold",
+   "Sylvain Gelly",
+   "Jakob Uszkoreit",
+   "Neil Houlsby"
+  ],
+  "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+ },
+ "2003.00368": {
+  "title": "The Marathon 2: A Navigation System",
+  "authors": [
+   "Steve Macenski",
+   "Francisco Martín",
+   "Ruffin White",
+   "Jonatan Ginés Clavero"
+  ],
+  "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+ },
+ "2307.15236": {
+  "title": "From the Desks of ROS Maintainers: A Survey of Modern & Capable Mobile Robotics Algorithms in the Robot Operating System 2",
+  "authors": [
+   "Steve Macenski",
+   "Tom Moore",
+   "David Lu",
+   "Alexey Merzlyakov",
+   "Michael Ferguson"
+  ],
+  "license": "http://creativecommons.org/licenses/by/4.0/"
+ },
+ "2401.13078": {
+  "title": "Open-Source, Cost-Aware Kinematically Feasible Planning for Mobile and Surface Robotics",
+  "authors": [
+   "Steve Macenski",
+   "Matthew Booker",
+   "Joshua Wallace",
+   "Tobias Fischer"
+  ],
+  "license": "http://creativecommons.org/licenses/by/4.0/"
+ },
+ "2305.20026": {
+  "title": "Regulated Pure Pursuit for Robot Path Tracking",
+  "authors": [
+   "Steve Macenski",
+   "Shrijit Singh",
+   "Francisco Martin",
+   "Jonatan Gines"
+  ],
+  "license": "http://creativecommons.org/licenses/by/4.0/"
+ },
+ "2211.07752": {
+  "title": "Robot Operating System 2: Design, Architecture, and Uses In The Wild",
+  "authors": [
+   "Steve Macenski",
+   "Tully Foote",
+   "Brian Gerkey",
+   "Chris Lalancette",
+   "William Woodall"
+  ],
+  "license": "http://creativecommons.org/licenses/by-sa/4.0/"
+ },
+ "1709.00084": {
+  "title": "Behavior Trees in Robotics and AI: An Introduction",
+  "authors": [
+   "Michele Colledanchise",
+   "Petter Ögren"
+  ],
+  "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+ },
+ "2412.12392": {
+  "title": "MASt3R-SLAM: Real-Time Dense SLAM with 3D Reconstruction Priors",
+  "authors": [
+   "Riku Murai",
+   "Eric Dexheimer",
+   "Andrew J. Davison"
+  ],
+  "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+ },
+ "1711.02508": {
+  "title": "Quaternion kinematics for the error-state Kalman filter",
+  "authors": [
+   "Joan Solà"
+  ],
+  "license": "http://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ "1812.01537": {
+  "title": "A micro Lie theory for state estimation in robotics",
+  "authors": [
+   "Joan Solà",
+   "Jeremie Deray",
+   "Dinesh Atchuthan"
+  ],
+  "license": "http://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ "1606.05830": {
+  "title": "Past, Present, and Future of Simultaneous Localization And Mapping: Towards the Robust-Perception Age",
+  "authors": [
+   "Cesar Cadena",
+   "Luca Carlone",
+   "Henry Carrillo",
+   "Yasir Latif",
+   "Davide Scaramuzza",
+   "Jose Neira",
+   "Ian Reid",
+   "John J. Leonard"
+  ],
+  "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+ },
+ "2108.10869": {
+  "title": "DROID-SLAM: Deep Visual SLAM for Monocular, Stereo, and RGB-D Cameras",
+  "authors": [
+   "Zachary Teed",
+   "Jia Deng"
+  ],
+  "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+ },
+ "2406.09756": {
+  "title": "Grounding Image Matching in 3D with MASt3R",
+  "authors": [
+   "Vincent Leroy",
+   "Yohann Cabon",
+   "Jérôme Revaud"
+  ],
+  "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+ },
+ "2312.14132": {
+  "title": "DUSt3R: Geometric 3D Vision Made Easy",
+  "authors": [
+   "Shuzhe Wang",
+   "Vincent Leroy",
+   "Yohann Cabon",
+   "Boris Chidlovskii",
+   "Jerome Revaud"
+  ],
+  "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+ },
+ "1909.06586": {
+  "title": "Highly Dynamic Quadruped Locomotion via Whole-Body Impulse Control and Model Predictive Control",
+  "authors": [
+   "Donghyun Kim",
+   "Jared Di Carlo",
+   "Benjamin Katz",
+   "Gerardo Bledt",
+   "Sangbae Kim"
+  ],
+  "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+ },
+ "2109.11978": {
+  "title": "Learning to Walk in Minutes Using Massively Parallel Deep Reinforcement Learning",
+  "authors": [
+   "Nikita Rudin",
+   "David Hoeller",
+   "Philipp Reist",
+   "Marco Hutter"
+  ],
+  "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+ },
+ "2010.11251": {
+  "title": "Learning Quadrupedal Locomotion over Challenging Terrain",
+  "authors": [
+   "Joonho Lee",
+   "Jemin Hwangbo",
+   "Lorenz Wellhausen",
+   "Vladlen Koltun",
+   "Marco Hutter"
+  ],
+  "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+ },
+ "1506.02640": {
+  "title": "You Only Look Once: Unified, Real-Time Object Detection",
+  "authors": [
+   "Joseph Redmon",
+   "Santosh Divvala",
+   "Ross Girshick",
+   "Ali Farhadi"
+  ],
+  "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+ },
+ "2209.15397": {
+  "title": "KISS-ICP: In Defense of Point-to-Point ICP -- Simple, Accurate, and Robust Registration If Done the Right Way",
+  "authors": [
+   "Ignacio Vizzo",
+   "Tiziano Guadagnino",
+   "Benedikt Mersch",
+   "Louis Wiesmann",
+   "Jens Behley",
+   "Cyrill Stachniss"
+  ],
+  "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+ },
+ "2107.06829": {
+  "title": "FAST-LIO2: Fast Direct LiDAR-inertial Odometry",
+  "authors": [
+   "Wei Xu",
+   "Yixi Cai",
+   "Dongjiao He",
+   "Jiarong Lin",
+   "Fu Zhang"
+  ],
+  "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+ },
+ "2007.00258": {
+  "title": "LIO-SAM: Tightly-coupled Lidar Inertial Odometry via Smoothing and Mapping",
+  "authors": [
+   "Tixiao Shan",
+   "Brendan Englot",
+   "Drew Meyers",
+   "Wei Wang",
+   "Carlo Ratti",
+   "Daniela Rus"
+  ],
+  "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+ },
+ "2006.11239": {
+  "title": "Denoising Diffusion Probabilistic Models",
+  "authors": [
+   "Jonathan Ho",
+   "Ajay Jain",
+   "Pieter Abbeel"
+  ],
+  "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+ },
+ "1901.03638": {
+  "title": "A General Optimization-based Framework for Local Odometry Estimation with Multiple Sensors",
+  "authors": [
+   "Tong Qin",
+   "Jie Pan",
+   "Shaozu Cao",
+   "Shaojie Shen"
+  ],
+  "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+ },
+ "1910.02490": {
+  "title": "Kimera: an Open-Source Library for Real-Time Metric-Semantic Localization and Mapping",
+  "authors": [
+   "Antoni Rosinol",
+   "Marcus Abate",
+   "Yun Chang",
+   "Luca Carlone"
+  ],
+  "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+ },
+ "1607.02565": {
+  "title": "Direct Sparse Odometry",
+  "authors": [
+   "Jakob Engel",
+   "Vladlen Koltun",
+   "Daniel Cremers"
+  ],
+  "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+ },
+ "1712.07629": {
+  "title": "SuperPoint: Self-Supervised Interest Point Detection and Description",
+  "authors": [
+   "Daniel DeTone",
+   "Tomasz Malisiewicz",
+   "Andrew Rabinovich"
+  ],
+  "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+ },
+ "2208.04726": {
+  "title": "Deep Patch Visual Odometry",
+  "authors": [
+   "Zachary Teed",
+   "Lahav Lipson",
+   "Jia Deng"
+  ],
+  "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+ },
+ "1804.02767": {
+  "title": "YOLOv3: An Incremental Improvement",
+  "authors": [
+   "Joseph Redmon",
+   "Ali Farhadi"
+  ],
+  "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+ },
+ "2004.10934": {
+  "title": "YOLOv4: Optimal Speed and Accuracy of Object Detection",
+  "authors": [
+   "Alexey Bochkovskiy",
+   "Chien-Yao Wang",
+   "Hong-Yuan Mark Liao"
+  ],
+  "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+ },
+ "1904.09251": {
+  "title": "Contact-Aided Invariant Extended Kalman Filtering for Robot State Estimation",
+  "authors": [
+   "Ross Hartley",
+   "Maani Ghaffari",
+   "Ryan M. Eustice",
+   "Jessy W. Grizzle"
+  ],
+  "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+ },
+ "1712.05873": {
+  "title": "Legged Robot State-Estimation Through Combined Forward Kinematic and Preintegrated Contact Factors",
+  "authors": [
+   "Ross Hartley",
+   "Josh Mangelson",
+   "Lu Gan",
+   "Maani Ghaffari Jadidi",
+   "Jeffrey M. Walls",
+   "Ryan M. Eustice",
+   "Jessy W. Grizzle"
+  ],
+  "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+ },
+ "2212.03238": {
+  "title": "Walk These Ways: Tuning Robot Control for Generalization with Multiplicity of Behavior",
+  "authors": [
+   "Gabriel B Margolis",
+   "Pulkit Agrawal"
+  ],
+  "license": "http://creativecommons.org/licenses/by/4.0/"
+ },
+ "2107.04034": {
+  "title": "RMA: Rapid Motor Adaptation for Legged Robots",
+  "authors": [
+   "Ashish Kumar",
+   "Zipeng Fu",
+   "Deepak Pathak",
+   "Jitendra Malik"
+  ],
+  "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+ },
+ "1610.05949": {
+  "title": "Visual-Inertial Monocular SLAM with Map Reuse",
+  "authors": [
+   "Raul Mur-Artal",
+   "Juan D. Tardos"
+  ],
+  "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+ },
+ "2003.05766": {
+  "title": "Inertial-Only Optimization for Visual-Inertial Initialization",
+  "authors": [
+   "Carlos Campos",
+   "José M. M. Montiel",
+   "Juan D. Tardós"
+  ],
+  "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+ },
+ "1908.11585": {
+  "title": "ORBSLAM-Atlas: a robust and accurate multi-map system",
+  "authors": [
+   "Richard Elvira",
+   "Juan D. Tardós",
+   "J. M. M. Montiel"
+  ],
+  "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+ }
+}

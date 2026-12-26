@@ -4,14 +4,13 @@ One guide per outside project linked under `third_party/` at the top of the repo
 Guides for ORB-SLAM3 and its own libraries (DBoW2, g2o, Sophus, Pangolin, OpenCV, Eigen)
 are in [ORB_SLAM3/Thirdparty/guides](../../ORB_SLAM3/Thirdparty/guides).
 
-Fetch the sources (they are git submodules, pinned to exact commits):
+The sources are in this repository, copied at the exact commits listed in
+[THIRD_PARTY.md](../../THIRD_PARTY.md). The one exception is `rknn-toolkit2`: Rockchip's
+licence does not allow it to be copied here, so it stays a link.
 
 ```bash
-git submodule update --init --depth 1                       # all of them
-git submodule update --init --depth 1 third_party/sllidar_ros2   # or just one
+git submodule update --init --depth 1 third_party/rknn-toolkit2    # optional, over 2 GB
 ```
-
-`rknn-toolkit2` is large (well over 1 GB); fetch it only if you need it.
 
 | Guide | Project | Needed for |
 | --- | --- | --- |

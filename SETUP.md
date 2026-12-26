@@ -60,7 +60,6 @@ safe way to start.
    mkdir -p ~/d1_ws/src && cd ~/d1_ws/src
    git clone https://github.com/jsharoon27/d1-ultra-navigation.git
    cd d1-ultra-navigation
-   git submodule update --init --depth 1 third_party/agibot_sdk third_party/sllidar_ros2
    ln -s "$(pwd)/third_party/sllidar_ros2" ~/d1_ws/src/sllidar_ros2
    ln -s "$(pwd)/third_party/agibot_sdk" ~/agibot_D1_Edu-Ultra
    cd ~/d1_ws && source /opt/ros/humble/setup.bash

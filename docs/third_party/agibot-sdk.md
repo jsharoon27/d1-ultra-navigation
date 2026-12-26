@@ -15,7 +15,7 @@ joint angles / speeds / torques, `getBatteryPower`, `getCurrentCtrlmode`).
 **Set-up.** Point the bridge at it with the `sdk_lib_path` parameter:
 
 ```bash
-git submodule update --init --depth 1 third_party/agibot_sdk
+# the SDK is already in this repository at third_party/agibot_sdk
 # then in d1_bridge.yaml:  sdk_lib_path: "<repo>/third_party/agibot_sdk/lib"
 ```
 
