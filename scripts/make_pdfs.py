@@ -20,7 +20,7 @@ from reportlab.platypus import (ListFlowable, ListItem, Paragraph, Preformatted,
                                 SimpleDocTemplate, Spacer, Table, TableStyle)
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
-MANUALS = ["INSTALL_RK3588", "CAMERA_CALIBRATION", "RK3588_MANUAL", "ETHERCAT_LEG_MOTOR_MANUAL"]
+MANUALS = ["INSTALL_RK3588", "ON_ROBOT_COMPUTER", "CAMERA_CALIBRATION", "RK3588_MANUAL", "ETHERCAT_LEG_MOTOR_MANUAL"]
 REPO_URL = "https://github.com/jsharoon27/d1-ultra-navigation/blob/main/docs/"
 
 INK, MUTED, RULE, SHADE, LINK = "#1b1f24", "#57606a", "#d0d7de", "#f3f5f7", "#0b5cad"

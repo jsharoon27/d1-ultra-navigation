@@ -398,7 +398,8 @@ To build every stored library from source instead of using `apt`, see
 
 ## 13. Running on the robot's own computer (option B)
 
-AGIBOT advises against this. If you do it anyway:
+AGIBOT advises against this. The full procedure, with survey, backups, limits, staged
+tests and undo steps, is in [ON_ROBOT_COMPUTER.md](ON_ROBOT_COMPUTER.md). In short:
 
 1. **Look before changing anything.** Copy `scripts/check_robot.sh` to the robot and run it.
    It only reads. Note the free memory, the Ubuntu version, and which core `mc_ctrl` uses.
