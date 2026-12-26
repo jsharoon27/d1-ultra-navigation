@@ -100,3 +100,79 @@ def test_anything_ahead():
     assert not core.anything_ahead([far, side], 640, 360, {person})
     assert not core.anything_ahead([near], 640, 360, {dog})
     assert len(core.COCO_CLASSES) == 80
+
+
+def test_labels(tmp_path):
+    f = tmp_path / "labels.txt"
+    f.write_text("cone\n\n charger \nperson\n", encoding="utf-8")
+    labels = core.load_labels(str(f))
+    assert labels == ("cone", "charger", "person")
+    assert core.label_of(1, labels) == "charger"
+    assert core.label_of(7, labels) == "7"              # model has more classes than names
+    assert core.label_of(0) == "person"                 # COCO by default
+    (tmp_path / "empty.txt").write_text("\n", encoding="utf-8")
+    with pytest.raises(ValueError):
+        core.load_labels(str(tmp_path / "empty.txt"))
+
+
+def test_draw_marks_the_box():
+    cv2 = pytest.importorskip("cv2")
+    image = np.zeros((120, 160, 3), dtype=np.uint8)
+    core.draw(image, [(40.0, 30.0, 100.0, 90.0, 0.9, 0)], core.COCO_CLASSES, cv2)
+    assert image[30, 70].tolist() == [0, 220, 0]        # top edge of the box
+    assert image[60, 70].tolist() == [0, 0, 0]          # inside stays untouched
+
+
+# --- cross-check against Rockchip's own reference decoder, stored in this repository -------
+
+ZOO_DEMO = os.path.join(os.path.dirname(__file__), "..", "..", "third_party", "rknn_model_zoo",
+                        "examples", "yolov8", "python", "yolov8.py")
+
+
+def _reference_decoder():
+    """Rockchip's post_process() and helpers, taken verbatim from their demo. Only dfl() is
+    replaced, because theirs needs PyTorch; the replacement is the same softmax expectation."""
+    import ast
+    with open(ZOO_DEMO, encoding="utf-8") as f:
+        tree = ast.parse(f.read())
+    wanted = {"filter_boxes", "nms_boxes", "box_process", "post_process"}
+    body = [n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name in wanted]
+    assert {n.name for n in body} == wanted
+
+    def dfl(position):
+        n, c, h, w = position.shape
+        y = position.reshape(n, 4, c // 4, h, w).astype(np.float64)
+        y = np.exp(y - y.max(axis=2, keepdims=True))
+        y /= y.sum(axis=2, keepdims=True)
+        return (y * np.arange(c // 4).reshape(1, 1, c // 4, 1, 1)).sum(axis=2)
+
+    space = {"np": np, "dfl": dfl, "OBJ_THRESH": 0.25, "NMS_THRESH": 0.45, "IMG_SIZE": (640, 640)}
+    exec(compile(ast.Module(body=body, type_ignores=[]), ZOO_DEMO, "exec"), space)
+    return space["post_process"]
+
+
+@pytest.mark.parametrize("seed", [0, 1, 2, 3])
+def test_matches_rockchip_reference_decoder(seed):
+    if not os.path.exists(ZOO_DEMO):
+        pytest.skip("rknn_model_zoo not present (sparse clone)")
+    rng = np.random.default_rng(seed)
+    outputs = []
+    for grid in (80, 40, 20):
+        box = rng.normal(0.0, 2.0, (1, 64, grid, grid)).astype(np.float32)
+        cls = rng.uniform(0.0, 0.05, (1, 80, grid, grid)).astype(np.float32)
+        for _ in range(12):                              # a few confident cells per scale
+            cls[0, rng.integers(80), rng.integers(grid), rng.integers(grid)] = rng.uniform(0.3, 0.95)
+        outputs += [box, cls, cls.sum(axis=1, keepdims=True)]
+
+    ref_boxes, ref_classes, ref_scores = _reference_decoder()(outputs)
+    params = core.letterbox_params(640, 640, 640)        # no scaling, no padding
+    ours = core.postprocess(outputs, 640, params, conf=0.25, iou=0.45, max_detections=10000)
+
+    assert ref_boxes is not None and len(ours) == len(ref_boxes) > 10
+    theirs = sorted(zip(ref_scores.tolist(), ref_classes.tolist(),
+                        np.clip(ref_boxes, 0, 640).tolist()), reverse=True)
+    mine = sorted(((s, c, [x1, y1, x2, y2]) for x1, y1, x2, y2, s, c in ours), reverse=True)
+    for (s1, c1, b1), (s2, c2, b2) in zip(mine, theirs):
+        assert c1 == c2
+        assert s1 == pytest.approx(s2, abs=1e-6)
+        assert b1 == pytest.approx(b2, abs=1e-2)

@@ -21,6 +21,30 @@ COCO_CLASSES = (
     "toothbrush")
 
 
+def load_labels(path):
+    """Class names from a text file, one per line, in the model's class order."""
+    with open(path, encoding="utf-8") as f:
+        names = tuple(line.strip() for line in f if line.strip())
+    if not names:
+        raise ValueError("No class names in %s" % path)
+    return names
+
+
+def label_of(cls, labels=COCO_CLASSES):
+    """Name of class index `cls`, or the number as text if the list is too short."""
+    return labels[cls] if 0 <= cls < len(labels) else str(cls)
+
+
+def draw(image, detections, labels, cv2):
+    """Draw boxes and names on a BGR image in place. `cv2` is the OpenCV module."""
+    for x1, y1, x2, y2, score, cls in detections:
+        a, b = (int(x1), int(y1)), (int(x2), int(y2))
+        cv2.rectangle(image, a, b, (0, 220, 0), 2)
+        cv2.putText(image, "%s %.2f" % (label_of(cls, labels), score), (a[0], max(12, a[1] - 5)),
+                    cv2.FONT_HERSHEY_SIMPLEX, 0.5, (0, 220, 0), 1, cv2.LINE_AA)
+    return image
+
+
 def letterbox_params(width, height, size):
     """How to fit a width x height image into a size x size square without distortion.
     Returns (scale, new_width, new_height, pad_left, pad_top)."""

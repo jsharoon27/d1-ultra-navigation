@@ -125,6 +125,8 @@ accuracy falls quickly beyond that.
 
 ## 6. Detect objects on the NPU
 
+Full guide: [NPU_OBJECT_DETECTION.md](NPU_OBJECT_DETECTION.md).
+
 Needs three things on the board; see [third_party/rknn.md](third_party/rknn.md):
 Rockchip's runtime library, the `rknn_toolkit_lite2` Python package, and a YOLOv8 model
 converted to `.rknn` for RK3588 (the conversion is done on a PC, not on the board).

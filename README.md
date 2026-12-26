@@ -33,6 +33,7 @@ testing, with the robot held or on a stand.
 | Build and install on an RK3588 | [docs/INSTALL_RK3588.md](docs/INSTALL_RK3588.md) | [PDF](docs/pdf/INSTALL_RK3588.pdf) |
 | Running on the robot's own computer | [docs/ON_ROBOT_COMPUTER.md](docs/ON_ROBOT_COMPUTER.md) | [PDF](docs/pdf/ON_ROBOT_COMPUTER.pdf) |
 | 2D LiDAR mapping and navigation | [docs/LIDAR_NAVIGATION.md](docs/LIDAR_NAVIGATION.md) | [PDF](docs/pdf/LIDAR_NAVIGATION.pdf) |
+| Object detection on the NPU | [docs/NPU_OBJECT_DETECTION.md](docs/NPU_OBJECT_DETECTION.md) | [PDF](docs/pdf/NPU_OBJECT_DETECTION.pdf) |
 | Camera calibration | [docs/CAMERA_CALIBRATION.md](docs/CAMERA_CALIBRATION.md) | [PDF](docs/pdf/CAMERA_CALIBRATION.pdf) |
 | RK3588 working manual | [docs/RK3588_MANUAL.md](docs/RK3588_MANUAL.md) | [PDF](docs/pdf/RK3588_MANUAL.pdf) |
 | Leg motor control and EtherCAT | [docs/ETHERCAT_LEG_MOTOR_MANUAL.md](docs/ETHERCAT_LEG_MOTOR_MANUAL.md) | [PDF](docs/pdf/ETHERCAT_LEG_MOTOR_MANUAL.pdf) |

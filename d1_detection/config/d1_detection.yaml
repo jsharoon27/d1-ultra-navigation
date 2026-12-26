@@ -6,4 +6,6 @@ d1_detector:
     iou: 0.45
     npu_cores: "0_1_2"            # use all three NPU cores
     watch_classes: ["person"]     # these raise the object_ahead flag
+    labels_file: ""               # custom model: text file, one class name per line, in class order
+    publish_debug_image: false    # true = also publish detections_image with boxes drawn (costs CPU)
     ahead_min_height: 0.45        # a watched box this tall (fraction of the image) counts as close

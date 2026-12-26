@@ -285,6 +285,10 @@ ros2 topic echo /tag_pose
 
 ## 10. Object detection on the NPU
 
+Short version. The full procedure, including version matching, model conversion, a
+no-ROS test, training your own classes and troubleshooting, is in
+[NPU_OBJECT_DETECTION.md](NPU_OBJECT_DETECTION.md).
+
 1. Check the NPU driver and install the runtime library, which is stored in this repository:
 
 ```bash

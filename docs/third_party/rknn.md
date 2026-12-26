@@ -4,6 +4,8 @@
 and <https://github.com/airockchip/rknn_model_zoo> at `third_party/rknn_model_zoo`. See each
 repository's LICENSE.
 
+**Full guide for this project:** [../NPU_OBJECT_DETECTION.md](../NPU_OBJECT_DETECTION.md).
+
 **What they are.** Rockchip's tools for running neural networks on the NPU in chips such as
 the RK3588 (three cores, about 6 TOPS in total).
 - **RKNN Toolkit2** runs on a PC and converts a trained model (ONNX and others) to the
