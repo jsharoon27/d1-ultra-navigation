@@ -20,7 +20,7 @@ from reportlab.platypus import (ListFlowable, ListItem, Paragraph, Preformatted,
                                 SimpleDocTemplate, Spacer, Table, TableStyle)
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
-MANUALS = ["CAMERA_CALIBRATION", "RK3588_MANUAL", "ETHERCAT_LEG_MOTOR_MANUAL"]
+MANUALS = ["INSTALL_RK3588", "CAMERA_CALIBRATION", "RK3588_MANUAL", "ETHERCAT_LEG_MOTOR_MANUAL"]
 REPO_URL = "https://github.com/jsharoon27/d1-ultra-navigation/blob/main/docs/"
 
 INK, MUTED, RULE, SHADE, LINK = "#1b1f24", "#57606a", "#d0d7de", "#f3f5f7", "#0b5cad"
@@ -105,7 +105,7 @@ def parse(markdown, width):
     """Markdown text -> list of flowables."""
     lines = markdown.split("\n")
     story, para, i = [], [], 0
-    list_items, list_kind = [], None
+    list_items, list_kind, list_start = [], None, 1
 
     def flush_para():
         if para:
@@ -113,11 +113,11 @@ def parse(markdown, width):
             para.clear()
 
     def flush_list():
-        nonlocal list_kind
+        nonlocal list_kind, list_start
         if list_items:
             story.append(ListFlowable(
                 [ListItem(item, leftIndent=14) for item in list_items],
-                bulletType="1" if list_kind == "ol" else "bullet", start=None if list_kind == "ol" else "•",
+                bulletType="1" if list_kind == "ol" else "bullet", start=list_start if list_kind == "ol" else "•",
                 bulletFontName="Helvetica", bulletFontSize=9, leftIndent=14))
             story.append(Spacer(1, 5))
             list_items.clear()
@@ -155,6 +155,8 @@ def parse(markdown, width):
             kind = "ul" if stripped.startswith("- ") else "ol"
             if list_kind not in (None, kind):
                 flush_list()
+            if not list_items and kind == "ol":      # keep the source's number after a break
+                list_start = int(stripped.split(".", 1)[0])
             list_kind = kind
             list_items.append([[stripped.split(" ", 1)[1]]])
         elif stripped == "":
