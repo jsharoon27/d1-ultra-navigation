@@ -1,6 +1,8 @@
 # AGIBOT D1 Ultra: 2D LiDAR mapping and navigation, budget build
 
-This guide covers the 2D LiDAR build. For the robot as shipped, with no LiDAR, see
+This guide covers the 2D LiDAR build: parts, mounting and a short run-through. The full
+mapping, navigation and tuning procedure is in
+[docs/LIDAR_NAVIGATION.md](docs/LIDAR_NAVIGATION.md). For the robot as shipped, with no LiDAR, see
 [docs/CAMERA_ROUTE.md](docs/CAMERA_ROUTE.md).
 
 - `d1_bridge`: connects ROS 2 to the robot through AGIBOT's SDK.

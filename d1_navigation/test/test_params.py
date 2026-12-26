@@ -96,3 +96,48 @@ def test_collision_monitor_config():
     stop_x = max(p["PolygonStop"]["points"][0::2])
     slow_x = max(p["PolygonSlow"]["points"][0::2])
     assert 0.35 < stop_x < slow_x      # stop zone starts ahead of the nose, inside the slow zone
+
+
+# --- checks against the real upstream defaults stored in this repository -----------------
+
+REPO = os.path.join(ROOT, "..")
+NAV2_DEFAULTS = os.path.join(REPO, "third_party", "navigation2", "nav2_bringup", "params",
+                             "nav2_params.yaml")
+SLAM_DEFAULTS = os.path.join(REPO, "third_party", "slam_toolbox", "config",
+                             "mapper_params_online_async.yaml")
+
+
+def _load(path):
+    with open(path, encoding="utf-8") as f:
+        return yaml.safe_load(f)
+
+
+def _check_overrides(defaults_path, overrides_name, allowed_new):
+    import pytest
+    if not os.path.exists(defaults_path):
+        pytest.skip("upstream defaults not present (sparse clone)")
+    unknown = unknown_keys(_load(defaults_path), _load(os.path.join(ROOT, "config", overrides_name)))
+    unexpected = [k for k in unknown if not any(k.endswith(a) for a in allowed_new)]
+    assert unexpected == [], "override keys that do not exist upstream (typo?): %s" % unexpected
+
+
+def test_nav2_overrides_match_upstream_keys():
+    # "footprint" replaces upstream's robot_radius, so it is the one key allowed to be new.
+    _check_overrides(NAV2_DEFAULTS, "nav2_overrides.yaml", ["footprint"])
+
+
+def test_legged_overrides_match_upstream_keys():
+    _check_overrides(NAV2_DEFAULTS, "nav2_overrides_legged.yaml", ["footprint"])
+
+
+def test_slam_overrides_match_upstream_keys():
+    _check_overrides(SLAM_DEFAULTS, "slam_overrides.yaml", [])
+
+
+def test_legged_speeds_within_bridge_caps():
+    legged = _load(os.path.join(ROOT, "config", "nav2_overrides_legged.yaml"))
+    bridge = _load(os.path.join(REPO, "d1_bridge", "config", "d1_bridge.yaml"))["d1_bridge"]["ros__parameters"]
+    follow = legged["controller_server"]["ros__parameters"]["FollowPath"]
+    assert follow["max_vel_x"] <= bridge["max_vx"]
+    assert follow["max_vel_theta"] <= bridge["max_yaw"]
+    assert follow["min_speed_theta"] >= 0.02        # the robot's turn dead band

@@ -24,3 +24,9 @@ Velocity commands flow: Nav2 or keyboard -> `cmd_vel` -> safety stop -> `cmd_vel
 bridge -> robot. With `safety:=false` the bridge listens to `cmd_vel` directly.
 
 Tests: `python3 -m pytest test`
+
+## Full guide
+
+[docs/LIDAR_NAVIGATION.md](../docs/LIDAR_NAVIGATION.md) covers mounting, LiDAR checks, mapping,
+navigation, obstacle avoidance and tuning. `config/nav2_overrides_legged.yaml` is an optional,
+gentler set of Nav2 settings for a walking robot (untested starting points).

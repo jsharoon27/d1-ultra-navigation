@@ -1,0 +1,62 @@
+# Optional, more conservative settings for a walking robot. UNTESTED starting points.
+# Use instead of nav2_overrides.yaml once the basic setup works:
+#
+#   ros2 launch d1_navigation navigation.launch.py map:=... \
+#        overrides:=$(ros2 pkg prefix d1_navigation)/share/d1_navigation/config/nav2_overrides_legged.yaml
+#
+# Every value is explained in docs/LIDAR_NAVIGATION.md, section 11.
+amcl:
+  ros__parameters:
+    base_frame_id: "base_link"
+    # Leg odometry is noisier than wheel odometry: tell AMCL to trust it less (default 0.2).
+    alpha1: 0.3
+    alpha2: 0.3
+    alpha3: 0.3
+    alpha4: 0.3
+    # Correct the position after shorter moves (defaults 0.25 m, 0.2 rad).
+    update_min_d: 0.15
+    update_min_a: 0.15
+    laser_max_range: 12.0       # RPLIDAR C1 range; default is 100
+
+controller_server:
+  ros__parameters:
+    general_goal_checker:
+      # A legged robot cannot make centimetre corrections; looser goals stop it shuffling.
+      xy_goal_tolerance: 0.30   # default 0.25
+      yaw_goal_tolerance: 0.35  # default 0.25
+    progress_checker:
+      movement_time_allowance: 15.0   # default 10; walking starts slowly
+    FollowPath:
+      max_vel_x: 0.4
+      max_speed_xy: 0.4
+      max_vel_theta: 0.8
+      # Gentler acceleration than the wheeled-robot defaults (2.5 and 3.2).
+      acc_lim_x: 1.0
+      decel_lim_x: -1.5
+      acc_lim_theta: 1.5
+      decel_lim_theta: -2.0
+      # The robot ignores turn commands under 0.02 rad/s and forward commands under 0.05 m/s.
+      min_speed_theta: 0.1      # default 0.0
+      xy_goal_tolerance: 0.30
+      sim_time: 2.0             # look a little further ahead (default 1.7)
+
+velocity_smoother:
+  ros__parameters:
+    max_velocity: [0.4, 0.0, 0.8]
+    min_velocity: [-0.2, 0.0, -0.8]
+    max_accel: [1.0, 0.0, 1.5]
+    max_decel: [-1.5, 0.0, -2.0]
+
+local_costmap:
+  local_costmap:
+    ros__parameters:
+      footprint: "[[0.35, 0.20], [0.35, -0.20], [-0.35, -0.20], [-0.35, 0.20]]"
+      inflation_layer:
+        inflation_radius: 0.60  # default 0.55; body sway needs a little more room
+
+global_costmap:
+  global_costmap:
+    ros__parameters:
+      footprint: "[[0.35, 0.20], [0.35, -0.20], [-0.35, -0.20], [-0.35, 0.20]]"
+      inflation_layer:
+        inflation_radius: 0.60

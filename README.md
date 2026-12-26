@@ -13,7 +13,7 @@ testing, with the robot held or on a stand.
 | --- | --- |
 | An RK3588 to set up from scratch | [docs/INSTALL_RK3588.md](docs/INSTALL_RK3588.md) ([PDF](docs/pdf/INSTALL_RK3588.pdf)) |
 | The robot as shipped (built-in camera and IMU) | [docs/CAMERA_ROUTE.md](docs/CAMERA_ROUTE.md) |
-| A 2D LiDAR and a companion board | [SETUP.md](SETUP.md) |
+| A 2D LiDAR and a companion board | [SETUP.md](SETUP.md) for parts, then [docs/LIDAR_NAVIGATION.md](docs/LIDAR_NAVIGATION.md) |
 | Neither yet, and want to know what is possible | [docs/PROJECTS.md](docs/PROJECTS.md) |
 
 ## Outside projects, their libraries and papers
@@ -32,6 +32,7 @@ testing, with the robot held or on a stand.
 | --- | --- | --- |
 | Build and install on an RK3588 | [docs/INSTALL_RK3588.md](docs/INSTALL_RK3588.md) | [PDF](docs/pdf/INSTALL_RK3588.pdf) |
 | Running on the robot's own computer | [docs/ON_ROBOT_COMPUTER.md](docs/ON_ROBOT_COMPUTER.md) | [PDF](docs/pdf/ON_ROBOT_COMPUTER.pdf) |
+| 2D LiDAR mapping and navigation | [docs/LIDAR_NAVIGATION.md](docs/LIDAR_NAVIGATION.md) | [PDF](docs/pdf/LIDAR_NAVIGATION.pdf) |
 | Camera calibration | [docs/CAMERA_CALIBRATION.md](docs/CAMERA_CALIBRATION.md) | [PDF](docs/pdf/CAMERA_CALIBRATION.pdf) |
 | RK3588 working manual | [docs/RK3588_MANUAL.md](docs/RK3588_MANUAL.md) | [PDF](docs/pdf/RK3588_MANUAL.pdf) |
 | Leg motor control and EtherCAT | [docs/ETHERCAT_LEG_MOTOR_MANUAL.md](docs/ETHERCAT_LEG_MOTOR_MANUAL.md) | [PDF](docs/pdf/ETHERCAT_LEG_MOTOR_MANUAL.pdf) |
