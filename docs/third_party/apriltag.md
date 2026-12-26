@@ -3,6 +3,8 @@
 **Source.** <https://github.com/AprilRobotics/apriltag> at `third_party/apriltag`.
 BSD-2-Clause. Printable tags: <https://github.com/AprilRobotics/apriltag-imgs>.
 
+**Full guide for this project:** [../APRILTAG_LOCALISATION.md](../APRILTAG_LOCALISATION.md).
+
 **What it is.** A family of square black-and-white markers and the detector for them. From
 one sighting of a tag of known size, a calibrated camera can compute its own position and
 orientation relative to the tag, in metres.
@@ -16,12 +18,14 @@ camera SLAM cannot. It is light enough for the robot's own computer, and it does
 The cost is preparing the space: tags must be printed, fixed and surveyed.
 
 **Getting good results.**
-- Print at least 16 cm wide for use out to about 3 m; larger for longer range.
+- What matters is how many pixels wide a tag appears. This project ignores tags under 45
+  pixels wide, which for a 16 cm tag and a wide lens at 640x360 is about 1.5 m. Print larger,
+  raise the camera resolution, or mount tags in pairs for more range.
 - Measure the black square after printing; printers rescale.
 - Mount tags flat and rigid. A curled tag gives a wrong pose.
 - Leave the white border around the tag.
 - Accuracy drops with distance and with shallow viewing angles; the node rejects tags
-  beyond 3 m or more than 60 degrees off square.
+  too small in the picture or more than 60 degrees off square.
 - Calibrate the camera first. An uncalibrated camera gives confidently wrong positions.
 
 **If you want the native library instead.** `sudo apt install ros-humble-apriltag-ros`

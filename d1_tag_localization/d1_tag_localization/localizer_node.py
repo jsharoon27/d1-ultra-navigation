@@ -21,18 +21,7 @@ from sensor_msgs.msg import CameraInfo, Image
 from std_msgs.msg import Int32
 from tf2_ros import Buffer, TransformBroadcaster, TransformException, TransformListener
 
-from d1_tag_localization import core
-
-
-def make_detector():
-    """Returns detect(gray) -> (corners, ids), for both old and new OpenCV aruco APIs."""
-    aruco = cv2.aruco
-    dictionary = aruco.getPredefinedDictionary(aruco.DICT_APRILTAG_36h11)
-    if hasattr(aruco, "ArucoDetector"):                      # OpenCV 4.7+
-        detector = aruco.ArucoDetector(dictionary, aruco.DetectorParameters())
-        return lambda gray: detector.detectMarkers(gray)[:2]
-    params = aruco.DetectorParameters_create()               # OpenCV 4.5 (Ubuntu 22.04)
-    return lambda gray: aruco.detectMarkers(gray, dictionary, parameters=params)[:2]
+from d1_tag_localization import core, vision
 
 
 class TagLocalizer(Node):
@@ -50,6 +39,8 @@ class TagLocalizer(Node):
         p("max_range", 3.0)             # ignore tags further than this, metres
         p("max_view_angle_deg", 60.0)   # ignore tags seen more edge-on than this
         p("smoothing", 0.3)             # 1.0 = jump straight to each new fix
+        p("min_tag_pixels", 45.0)       # ignore tags smaller than this in the picture
+        p("max_fit_error_px", 2.0)      # drop a several-tag fix that fits worse than this
         p("tf_rate", 20.0)
         p("transform_tolerance", 0.2)
         g = lambda name: self.get_parameter(name).value  # noqa: E731
@@ -64,13 +55,10 @@ class TagLocalizer(Node):
         self.max_range = g("max_range")
         self.max_angle = math.radians(g("max_view_angle_deg"))
         self.alpha = g("smoothing")
+        self.min_pixels, self.max_fit_error = g("min_tag_pixels"), g("max_fit_error_px")
         self.tolerance = Duration(seconds=g("transform_tolerance"))
 
-        half = self.tag_size / 2.0
-        # Tag corners in the tag frame, in the order aruco returns them.
-        self.object_points = np.array([[-half, half, 0.0], [half, half, 0.0],
-                                       [half, -half, 0.0], [-half, -half, 0.0]])
-        self.detect = make_detector()
+        self.detect = vision.make_detector()
         self.K = self.D = None
         self.map_to_odom = None
 
@@ -102,20 +90,9 @@ class TagLocalizer(Node):
         gray = frame[:, :, 0] if channels == 1 else cv2.cvtColor(
             frame, cv2.COLOR_BGR2GRAY if msg.encoding == "bgr8" else cv2.COLOR_RGB2GRAY)
 
-        corners, ids = self.detect(np.ascontiguousarray(gray))
-        if ids is None:
+        found = vision.find_tags(gray, self.K, self.D, self.tag_size, self.detect)
+        if not found:
             return
-        sightings = {}
-        for tag_corners, tag_id in zip(corners, ids.flatten()):
-            ok, rvec, tvec = cv2.solvePnP(self.object_points, tag_corners.reshape(4, 2),
-                                          self.K, self.D, flags=cv2.SOLVEPNP_IPPE_SQUARE)
-            if ok:
-                sightings[int(tag_id)] = core.make_T(core.rodrigues(rvec), tvec)
-        tag_id = core.choose_tag(sightings, self.tag_map, self.max_range, self.max_angle)
-        if tag_id is None:
-            return
-
-        T_map_base = core.robot_in_map(self.tag_map[tag_id], sightings[tag_id], self.T_base_cam)
         map_frame, odom_frame, base_frame = self.frames
         try:
             tf = self.tf_buffer.lookup_transform(odom_frame, base_frame, Time())
@@ -125,7 +102,18 @@ class TagLocalizer(Node):
             return
         q, t = tf.transform.rotation, tf.transform.translation
         odom_yaw = math.atan2(2.0 * (q.w * q.z + q.x * q.y), 1.0 - 2.0 * (q.y * q.y + q.z * q.z))
-        fix = core.map_to_odom_2d(T_map_base, core.pose_2d(t.x, t.y, odom_yaw))
+        T_odom_base = core.pose_2d(t.x, t.y, odom_yaw)
+        prior = None
+        if self.map_to_odom is not None:            # where the robot believes it is now
+            believed = core.pose_2d(*self.map_to_odom) @ T_odom_base
+            prior = (believed[0, 3], believed[1, 3], core.yaw_of(believed))
+        result = vision.locate(found, self.tag_map, self.tag_size, self.K, self.D,
+                               self.T_base_cam, prior, self.max_range, self.max_angle,
+                               self.min_pixels, self.max_fit_error)
+        if result is None:
+            return
+        T_map_base, tag_id, dist = result["T_map_base"], result["ids"][0], result["distance"]
+        fix = core.map_to_odom_2d(T_map_base, T_odom_base)
         self.map_to_odom = core.blend_2d(self.map_to_odom, fix, self.alpha)
 
         pose = PoseWithCovarianceStamped()
@@ -134,7 +122,6 @@ class TagLocalizer(Node):
         pose.pose.pose.position.y = float(T_map_base[1, 3])
         o = pose.pose.pose.orientation
         o.x, o.y, o.z, o.w = core.quaternion_from_yaw(core.yaw_of(T_map_base))
-        dist, _ = core.view_quality(sightings[tag_id])
         sigma = 0.02 + 0.03 * dist          # rough: accuracy falls with distance
         pose.pose.covariance[0] = pose.pose.covariance[7] = sigma * sigma
         pose.pose.covariance[35] = (2.0 * sigma) ** 2

@@ -6,8 +6,10 @@ d1_tag_localizer:
     camera_y: 0.0                 # left
     camera_z: 0.05                # up
     camera_pitch_down_deg: 0.0    # positive if the camera looks down towards the floor
-    max_range: 3.0                # ignore tags further away than this
+    max_range: 3.0                # ignore tags further away than this (min_tag_pixels usually decides first)
     max_view_angle_deg: 60.0      # ignore tags seen too edge-on
+    min_tag_pixels: 45.0          # ignore tags that appear smaller than this many pixels wide
+    max_fit_error_px: 2.0         # drop a several-tag fix whose corners fit worse than this
     smoothing: 0.3                # 0-1; 1.0 jumps straight to each new position fix
     tf_rate: 20.0
     transform_tolerance: 0.2

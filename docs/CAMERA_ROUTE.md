@@ -99,8 +99,11 @@ publish a different size with the same shape.
 
 ## 5. Localise with AprilTags
 
-1. Print tags from the **36h11** family (the standard set; search "AprilTag 36h11 PDF"), at
-   least 16 cm wide. Measure the black square after printing.
+Short version. Planning the layout, printing, measuring, testing, expected accuracy and
+troubleshooting are in [APRILTAG_LOCALISATION.md](APRILTAG_LOCALISATION.md).
+
+1. Print tags with `python3 scripts/make_apriltags.py --ids 0-5 --size 0.16 --out tags.pdf`
+   at 100% scale. Measure the black square after printing.
 2. Fix them flat on walls at about the camera's height, spread so one is usually in view.
 3. Choose a map origin and write each tag's position in a copy of
    `d1_tag_localization/config/tags_example.yaml`. The comments there explain the angles.
@@ -120,8 +123,10 @@ through TF like with any other localiser. Between tag sightings the robot's leg 
 carries the position; how far it can go without a tag depends on that odometry's drift,
 which you should measure (SETUP.md section 5).
 
-Tags further than 3 m or seen more than 60 degrees off square are ignored, because pose
-accuracy falls quickly beyond that.
+Tags that appear narrower than 45 pixels, or are seen more than 60 degrees off square, are
+ignored, because position accuracy falls quickly beyond that. For a 16 cm tag that is about
+`fx * 0.16 / 45` metres, where `fx` is the first number of `camera_matrix` in the
+calibration: roughly 1.5 m for a wide lens at 640x360. Pairs of tags reach further.
 
 ## 6. Detect objects on the NPU
 

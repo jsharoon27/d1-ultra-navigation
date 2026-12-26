@@ -142,3 +142,44 @@ def blend_2d(previous, new, alpha):
 def quaternion_from_yaw(yaw):
     """(x, y, z, w)."""
     return 0.0, 0.0, math.sin(yaw / 2.0), math.cos(yaw / 2.0)
+
+
+# --- choosing between the two readings of one tag ---------------------------------------------
+#
+# Four corners of a small flat square can be explained almost equally well by two poses: the
+# tag slanted one way, or the mirror-image slant. For the robot that means standing to the
+# left or to the right of the tag's centre line. The detector returns both with their fit
+# errors. When one fits clearly better it is taken; otherwise the one nearer to where the
+# robot already believes it is; and with no such belief the sighting is skipped.
+
+def pose_distance(T, prior, metres_per_radian=0.5):
+    """How far pose T (4x4) is from prior (x, y, yaw), with heading counted as distance."""
+    dyaw = yaw_of(T) - prior[2]
+    dyaw = math.atan2(math.sin(dyaw), math.cos(dyaw))
+    return math.hypot(T[0, 3] - prior[0], T[1, 3] - prior[1]) + metres_per_radian * abs(dyaw)
+
+
+def pick_solution(candidates, prior=None, ratio=2.0, margin_px=0.2):
+    """candidates: [(T_map_base, fit error in pixels), ...]. prior: (x, y, yaw) or None.
+    Returns (T_map_base, how it was chosen) or (None, "ambiguous")."""
+    if not candidates:
+        return None, "ambiguous"
+    ordered = sorted(candidates, key=lambda c: c[1])
+    if len(ordered) == 1 or ordered[1][1] > ratio * ordered[0][1] + margin_px:
+        return ordered[0][0], "clear"
+    if prior is None:
+        return None, "ambiguous"
+    return min(ordered[:2], key=lambda c: pose_distance(c[0], prior))[0], "prior"
+
+
+def usable_tags(sightings, tag_map, max_range, max_angle, min_pixels):
+    """Ids of sighted tags that are in the map, large enough in the picture, near enough and
+    not too edge-on, nearest first. sightings: {id: (T_cam_tag, width in pixels)}."""
+    keep = []
+    for tag_id, (T, width) in sightings.items():
+        if tag_id not in tag_map or width < min_pixels:
+            continue
+        dist, angle = view_quality(T)
+        if dist <= max_range and angle <= max_angle:
+            keep.append((dist, tag_id))
+    return [tag_id for _dist, tag_id in sorted(keep)]

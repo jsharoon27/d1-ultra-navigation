@@ -90,3 +90,35 @@ def test_tag_map_file():
     size, tags = core.load_tag_map(os.path.join(ROOT, "config", "tags_example.yaml"))
     assert size == 0.16 and sorted(tags) == [0, 1, 2]
     assert close(tags[2][:3, 2], [-1, 0, 0])
+
+
+def test_pick_solution():
+    a, b = core.pose_2d(1.0, 2.0, 0.0), core.pose_2d(1.0, 3.0, 0.4)     # the two mirror readings
+    T, how = core.pick_solution([(a, 0.1), (b, 0.9)])
+    assert how == "clear" and T is a                     # one fits far better
+    T, how = core.pick_solution([(b, 0.9), (a, 0.1)])
+    assert T is a                                        # order does not matter
+    assert core.pick_solution([(a, 0.30), (b, 0.35)]) == (None, "ambiguous")
+    T, how = core.pick_solution([(a, 0.30), (b, 0.35)], prior=(1.1, 2.9, 0.3))
+    assert how == "prior" and T is b                     # nearer to where the robot thinks it is
+    T, how = core.pick_solution([(a, 0.30), (b, 0.35)], prior=(1.0, 2.1, 0.0))
+    assert T is a
+    assert core.pick_solution([(a, 5.0)])[0] is a        # a single reading is taken as it is
+    assert core.pick_solution([]) == (None, "ambiguous")
+
+
+def test_pose_distance_counts_heading():
+    T = core.pose_2d(1.0, 0.0, math.pi - 0.1)
+    assert core.pose_distance(T, (1.0, 0.0, -math.pi + 0.1)) == pytest.approx(0.1)   # wraps
+
+
+def test_usable_tags():
+    def at(distance, slant=0.0):             # a tag `distance` ahead, turned `slant` away
+        R = core.rot_y(slant) @ np.diag([1.0, -1.0, -1.0])
+        return core.make_T(R, [0.0, 0.0, distance])
+    tag_map = {1: np.eye(4), 2: np.eye(4), 3: np.eye(4), 4: np.eye(4)}
+    sightings = {1: (at(2.0), 60.0), 2: (at(1.0), 90.0), 3: (at(1.5), 30.0),
+                 4: (at(1.2, math.radians(70)), 80.0), 9: (at(0.5), 200.0)}
+    assert core.usable_tags(sightings, tag_map, 3.0, math.radians(60), 45.0) == [2, 1]
+    assert core.usable_tags(sightings, tag_map, 1.5, math.radians(60), 20.0) == [2, 3]
+    assert core.usable_tags({}, tag_map, 3.0, 1.0, 45.0) == []
